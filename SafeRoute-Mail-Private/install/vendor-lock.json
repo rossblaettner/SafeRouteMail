@@ -1,0 +1,178 @@
+{
+  "openpgp": {
+    "version": "6.3.3",
+    "archive": "openpgp-6.3.3.tgz",
+    "integrity": "sha512-W0foQI+Zb7/TCy7Z50gqZejYe3oJkiZJ9OSV4ImuRT8MmoKOJhtAMvRm6w9STlyYluLiuezG7+0Qdqbcmmx7ig==",
+    "size": 4500582,
+    "files": {
+      "licenses/openpgp-LICENSE": {
+        "source": "package/LICENSE",
+        "offset": 512,
+        "size": 7652,
+        "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+      },
+      "openpgp.min.mjs": {
+        "source": "package/dist/openpgp.min.mjs",
+        "offset": 13694464,
+        "size": 395333,
+        "sha256": "5d63085d570ae5daf5541ea1fa862f49b051444f96650a03b640671fea739da7"
+      }
+    }
+  },
+  "postal-mime": {
+    "version": "4.2.1",
+    "archive": "postal-mime-4.2.1.tgz",
+    "integrity": "sha512-uFQnu6TPJe5IGzj3ZIjzAYCk7qnVYM3KFvo0JpRFftJKtxJcUSMgTaWsIXDakTKfN71fUULhjNNVbNonim5f0Q==",
+    "size": 266322,
+    "files": {
+      "postal-mime/dist/esm/address-parser.js": {
+        "source": "package/dist/esm/address-parser.js",
+        "offset": 62976,
+        "size": 61523,
+        "sha256": "32e573d2e15723acffb95f7175f7c5aff4cac3f8081effe3d0059a7f203f5669"
+      },
+      "postal-mime/dist/esm/base64-decoder.js": {
+        "source": "package/dist/esm/base64-decoder.js",
+        "offset": 128512,
+        "size": 1888,
+        "sha256": "181b6f18e608145bf08552a64268117a0fe186e4a2fb70e16cf49731eb4f5b4a"
+      },
+      "postal-mime/dist/esm/base64-encoder.js": {
+        "source": "package/dist/esm/base64-encoder.js",
+        "offset": 135168,
+        "size": 3298,
+        "sha256": "c5a8fef3c1e36e279dabd9252431c627293339223cde4cf1f297e4ae959e7542"
+      },
+      "postal-mime/dist/esm/boundary-stack.js": {
+        "source": "package/dist/esm/boundary-stack.js",
+        "offset": 144896,
+        "size": 4339,
+        "sha256": "ee52a8df1717fd1758cde4c43cde5d93e13d5ca62d5901de8274dc21863c5b0d"
+      },
+      "postal-mime/dist/esm/chunk-writer.js": {
+        "source": "package/dist/esm/chunk-writer.js",
+        "offset": 153600,
+        "size": 2319,
+        "sha256": "70f83ab21192161ca5689ec5ee750555080449bc997344b2e2fe6d56e570266a"
+      },
+      "postal-mime/dist/esm/decode-strings.js": {
+        "source": "package/dist/esm/decode-strings.js",
+        "offset": 190464,
+        "size": 32369,
+        "sha256": "d98067d15aace717650abe7f5778b5afa4fd53b599bb1da6a35c1e657fb7d336"
+      },
+      "postal-mime/dist/esm/errors.js": {
+        "source": "package/dist/esm/errors.js",
+        "offset": 225280,
+        "size": 661,
+        "sha256": "ef5958a35304291f2d8b050c7fff029bd081cff95ace3b020e8274d1f3a54d74"
+      },
+      "postal-mime/dist/esm/html-entities.js": {
+        "source": "package/dist/esm/html-entities.js",
+        "offset": 288256,
+        "size": 60566,
+        "sha256": "3138b25bb37aa61fec498d5a2b9e87b553533be9d7bdd58d641976be85444b98"
+      },
+      "postal-mime/dist/esm/mime-node.js": {
+        "source": "package/dist/esm/mime-node.js",
+        "offset": 385024,
+        "size": 33919,
+        "sha256": "2a2e1023295d8b3b484ee6f982b486d59a4f2eb779f30a51ea3872b159faf94f"
+      },
+      "postal-mime/dist/esm/otp-token.js": {
+        "source": "package/dist/esm/otp-token.js",
+        "offset": 427520,
+        "size": 6504,
+        "sha256": "98354f99e524d14ba2fe694bad21307595237419ff6950cf9c119f38fc585ccc"
+      },
+      "postal-mime/dist/esm/pass-through-decoder.js": {
+        "source": "package/dist/esm/pass-through-decoder.js",
+        "offset": 438784,
+        "size": 3074,
+        "sha256": "2c36bc1a6525a676857b656d9c6550e8c2d6c7293e9f4c90559d0b91b8a0d369"
+      },
+      "postal-mime/dist/esm/postal-mime.js": {
+        "source": "package/dist/esm/postal-mime.js",
+        "offset": 473088,
+        "size": 28177,
+        "sha256": "e494dad4ff0b92e1aa18658c8151e0760b708d3683f329176b40db3dd429a262"
+      },
+      "postal-mime/dist/esm/qp-decoder.js": {
+        "source": "package/dist/esm/qp-decoder.js",
+        "offset": 506368,
+        "size": 2588,
+        "sha256": "aebc33a1c967193c69081ecc0b4287ae359e84dc6ae4c7084ed844e9e12f45ae"
+      },
+      "postal-mime/dist/esm/text-format.js": {
+        "source": "package/dist/esm/text-format.js",
+        "offset": 532992,
+        "size": 21888,
+        "sha256": "ad00d328ce987b12ca9a5ebba6c7491ea354cd269cf208c47644f53aff633463"
+      },
+      "postal-mime/dist/esm/types.js": {
+        "source": "package/dist/esm/types.js",
+        "offset": 557056,
+        "size": 476,
+        "sha256": "998d7c00281cb6bff781ddee622e99154e099fbbf4323fe9ef9133e322497dc4"
+      },
+      "postal-mime/dist/esm/package.json": {
+        "source": "package/dist/esm/package.json",
+        "offset": 559104,
+        "size": 25,
+        "sha256": "c366c8924e786646a7e69185092cddccd3953667e8476f584ebbcc548b632690"
+      },
+      "licenses/postal-mime-LICENSE.txt": {
+        "source": "package/LICENSE.txt",
+        "offset": 1426432,
+        "size": 935,
+        "sha256": "831ad54932cb62a1fe0827ae7218a213875f1ddbd629c6432860928ba1c5234d"
+      }
+    }
+  },
+  "mimetext": {
+    "version": "3.0.28",
+    "archive": "mimetext-3.0.28.tgz",
+    "integrity": "sha512-eQXpbNrtxLCjUtiVbR/qR09dbPgZ2o+KR1uA7QKqGhbn8QV7HIL16mXXsobBL4/8TqoYh1us31kfz+dNfCev9g==",
+    "size": 182681,
+    "files": {
+      "licenses/mimetext-LICENSE": {
+        "source": "package/LICENSE",
+        "offset": 1536,
+        "size": 1069,
+        "sha256": "70ad882b7c88dc00cf04032220e098f467638d6874609fbf9d6f561f456cda58"
+      },
+      "mimetext/dist/mimetext.iife.js": {
+        "source": "package/dist/mimetext.iife.js",
+        "offset": 87552,
+        "size": 48590,
+        "sha256": "ea94eac02c073a3f1af678a299a1cb503bd1859aba2f8abbbeb05d5cb6b6bbaf"
+      }
+    }
+  },
+  "dompurify": {
+    "version": "3.5.2",
+    "archive": "dompurify-3.5.2.tgz",
+    "integrity": "sha512-RvrJuC66vrhoj+qX7KJCM8b4831WYkav0NakRZhnAT283CIBYTfl87wAkqO6r9OPKJDoaNcMexNQRIDW94azOg==",
+    "size": 236209,
+    "files": {
+      "licenses/dompurify-LICENSE": {
+        "source": "package/LICENSE",
+        "offset": 512,
+        "size": 11358,
+        "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+      },
+      "licenses/dompurify-LICENSE-MPL": {
+        "source": "package/LICENSE-MPL",
+        "offset": 13824,
+        "size": 16726,
+        "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85"
+      },
+      "dompurify/dist/purify.es.mjs": {
+        "source": "package/dist/purify.es.mjs",
+        "offset": 557568,
+        "size": 94693,
+        "sha256": "aa3b20de26dbda544430da8270bb0dae20ca999d5d0fd8217631f0aeaef476c4"
+      }
+    }
+  }
+}

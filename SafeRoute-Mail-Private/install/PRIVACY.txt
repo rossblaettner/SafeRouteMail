@@ -1,0 +1,5 @@
+Your privacy matters. It's simple: your data belongs to you, and stays with you.
+
+The installer records your agreement or decline, the server's UTC date and time, and the IP address observed by this server. This receipt is stored locally in your private installation files; it is not sent to BITS. No email content, mailbox credentials, database credentials or private PGP keys are included in the receipt.
+
+SafeRoute Mail operates on your hosting account. Connections to mail servers or public-key repositories that you explicitly configure or initiate may send the information necessary for those operations to those services. Protect the configuration file, installation receipts and backups, which contain information about your installation.

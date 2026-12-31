@@ -1,0 +1,51 @@
+<?php
+declare(strict_types=1);
+// Install OUTSIDE any document root/CGI alias, chmod 0600. Never commit to Git.
+// Generate a NEW local key with the protected diagnostic before setting READY=true.
+// Keep an offline backup: changing this constant makes existing ciphertext unreadable.
+const IMAP_PASSWORD_ENCRYPTION_KEY = 'REPLACE_WITH_LOCALLY_GENERATED_64_HEX_CHARACTERS';
+// Separate stable secret for retry identity. Do not rotate while unresolved deliveries exist.
+const DELIVERY_TOKEN_KEY = 'REPLACE_WITH_A_SECOND_LOCALLY_GENERATED_64_HEX_CHARACTERS';
+const CONFIG_READY = false;
+const DB_DSN = 'mysql:host=localhost;port=3306;dbname=REPLACE_DATABASE_NAME;charset=utf8mb4';
+const DB_USER = 'REPLACE_DATABASE_USER';
+const DB_PASSWORD_FILE = __DIR__.'/config/database-password.txt';
+const PRIVATE_ROOT = __DIR__;
+const GPG_EXECUTABLE = '/usr/bin/gpg';
+const PHP_CLI = '/opt/alt/php82/usr/bin/php';
+// critical: systemic outages or global configuration/cryptographic engine failures.
+// error: operation failed (routing, key, TLS, authentication, APPEND, etc.).
+// warning: recoverable anomalies, approaching expiration, ambiguous delivery.
+// status: actions, credential sealing, route resolved, TLS/auth/APPEND success.
+// debug: most verbose; safe diagnostic counters, stages, algorithm/fingerprint metadata.
+// Threshold is inclusive: debug logs all; critical logs only critical. No secret logging.
+const LOG_LEVEL = 'debug';
+const LOG_RETENTION_DAYS = 30; // UTC rolling 24-hour days, all severities.
+const ENABLE_DELIVERY = false; // false defers Exim mail; never silently consumes it.
+const ALLOWED_RECIPIENTS = ['test@example.invalid']; // empty = all (only after testing)
+const ALLOWED_IMAP_HOSTS = ['imap.example.invalid'];
+const RESOLVE_CHAINS = true;
+const MAX_BYTES = 26214400;
+const MAX_GPG_OUTPUT = 65000000;
+const MAX_DEPTH = 16;
+const MAX_DESTINATIONS = 50;
+const MAX_LOOKUPS = 200;
+const GPG_TIMEOUT = 45;
+const PGP_EXPIRY_WARNING_DAYS = 30;
+// Set to a fixed, valid address for the outer encrypted message, not the original sender.
+const OUTER_FROM = 'forwarder@example.invalid';
+// Optional protected CGI admin: restrict with Directory Privacy + unique POST token.
+const ENABLE_ADMIN_CGI = false;
+const ADMIN_POST_TOKEN = 'REPLACE_WITH_A_THIRD_LOCALLY_GENERATED_64_HEX_CHARACTERS';
+
+const ALLOW_UNENCRYPTED_DELIVERY = false;
+const ENABLE_ADMIN_CONVERSION = false;
+const ALLOW_ADMIN_PLAINTEXT_COPY = false;
+const ENABLE_ADMIN_KEY_REPOSITORIES = false;
+const ALLOW_ADMIN_UNVERIFIED_SIGNATURE_COPY = false;
+
+// Apply database/sql/06-reprocess-provenance.sql before enabling; records routing provenance for future deliveries.
+const ENABLE_ADMIN_REPROCESS = false;
+
+// Permanent targeted source removal; enable only after disposable-folder UIDPLUS tests.
+const ENABLE_ADMIN_REPROCESS_MOVE = false;

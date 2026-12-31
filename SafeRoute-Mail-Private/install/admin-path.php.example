@@ -1,0 +1,3 @@
+<?php
+// Set the real absolute folder that contains tools.cgi, without a trailing slash.
+return '/home/ACCOUNT/public_html/saferoute-admin';
