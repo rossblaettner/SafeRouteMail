@@ -1,0 +1,9 @@
+digraph { graph [rankdir=TB,dpi=320,pad=".25",ranksep=".65"]; node [shape=box,style="rounded,filled",color="#287c79",fillcolor="#edf6f2",fontname="DejaVu Sans",fontsize=11]; edge [color="#526a71",fontname="DejaVu Sans",fontsize=9];
+"Application event" -> "Logger" [label=" code + outcome"];
+"PHP event catalog" -> "Logger" [label=" subsystem + severity"];
+"Logger" -> "forwarder_log" [label=" at or above configured threshold"];
+"forwarder_log_retention" -> "forwarder_log" [label=" daily cleanup"];
+"forwarder_log" -> "Mailbox log viewer" [label=" mailbox + UTC"];
+"forwarder_log" -> "Quick Add activity" [label=" quick_recipient + logged_at"];
+"forwarder_log" -> "Bulk session CSV" [label=" session + mailbox"];
+}

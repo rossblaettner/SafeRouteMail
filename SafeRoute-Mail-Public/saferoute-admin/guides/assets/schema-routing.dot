@@ -1,0 +1,20 @@
+digraph { graph [rankdir=LR, bgcolor="white", pad=".18", nodesep=".34", ranksep=".64", dpi=320]; node [shape=box,style="rounded,filled",fillcolor="#F0F6FF",color="#245EDB",fontname="DejaVu Sans",fontsize=11]; edge [color="#56709a",fontname="DejaVu Sans",fontsize=9,arrowsize=.6];
+"domains" [label="domains"];
+"email_addresses" [label="email_addresses"];
+"filters" [label="filters"];
+"forwarders" [label="forwarders\nexpires_at · quick_changed_at"];
+"quick_extension_formats" [label="quick_extension_formats\ndigits_per_group · suffix_pattern"];
+"Quick Add" [shape=ellipse,fillcolor="#edf6f2"];
+"Quick Add" -> "quick_extension_formats" [style=dashed,label="suggestions"];
+"Quick Add" -> "forwarders" [style=dashed,label="exact route / state"];
+"forwarder_import_exceptions" [label="forwarder_import_exceptions"];
+"rules" [label="rules"];
+"ruleset" [label="ruleset"];
+"forwarders" -> "email_addresses" [label="id_email_address_from"];
+"forwarders" -> "forwarders" [label="forwarder_id_replaced_by"];
+"forwarders" -> "ruleset" [label="id_ruleset"];
+"forwarders" -> "email_addresses" [label="id_email_address_to"];
+"rules" -> "filters" [label="filter_id"];
+"ruleset" -> "filters" [label="filter_id"];
+"email_addresses" -> "domains" [style=dashed,label="domain_id_at · logical"];
+}

@@ -1,0 +1,16 @@
+digraph { graph [rankdir=LR, bgcolor="white", pad=".18", nodesep=".34", ranksep=".64", dpi=145]; node [shape=box,style="rounded,filled",fillcolor="#F0F6FF",color="#245EDB",fontname="DejaVu Sans",fontsize=11]; edge [color="#56709a",fontname="DejaVu Sans",fontsize=9,arrowsize=.6];
+"admin_imap_conversion_state" [label="admin_imap_conversion_state"];
+"admin_pgp_repositories" [label="admin_pgp_repositories"];
+"admin_pgp_certificates" [label="admin_pgp_certificates"];
+"admin_pgp_key_ids" [label="admin_pgp_key_ids"];
+"admin_pgp_observations" [label="admin_pgp_observations"];
+"admin_pgp_trust_decisions" [label="admin_pgp_trust_decisions"];
+"admin_pgp_conversion_checks" [label="admin_pgp_conversion_checks"];
+"imap_mailboxes" [label="imap_mailboxes"];
+"admin_imap_conversion_state" -> "imap_mailboxes" [label="imap_mailbox_id"];
+"admin_pgp_key_ids" -> "admin_pgp_certificates" [label="certificate_id"];
+"admin_pgp_observations" -> "admin_pgp_certificates" [label="certificate_id"];
+"admin_pgp_observations" -> "imap_mailboxes" [label="imap_mailbox_id"];
+"admin_pgp_observations" -> "admin_pgp_repositories" [label="repository_id"];
+"admin_pgp_conversion_checks" -> "imap_mailboxes" [label="imap_mailbox_id"];
+}

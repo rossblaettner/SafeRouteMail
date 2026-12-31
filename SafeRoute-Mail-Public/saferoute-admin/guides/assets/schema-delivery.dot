@@ -1,0 +1,23 @@
+digraph { graph [rankdir=LR, bgcolor="white", pad=".18", nodesep=".34", ranksep=".64", dpi=145]; node [shape=box,style="rounded,filled",fillcolor="#F0F6FF",color="#245EDB",fontname="DejaVu Sans",fontsize=11]; edge [color="#56709a",fontname="DejaVu Sans",fontsize=9,arrowsize=.6];
+"imap_servers" [label="imap_servers"];
+"imap_mailboxes" [label="imap_mailboxes"];
+"security_credentials" [label="security_credentials"];
+"pgp_public_keys" [label="pgp_public_keys"];
+"pgp_subkeys" [label="pgp_subkeys"];
+"imap_mailbox_pgp_keys" [label="imap_mailbox_pgp_keys"];
+"tls_certificates" [label="tls_certificates"];
+"imap_server_certificates" [label="imap_server_certificates"];
+"imap_tls_approved_pins" [label="imap_tls_approved_pins"];
+"imap_delivery_state" [label="imap_delivery_state"];
+"email_addresses" [label="email_addresses"];
+"imap_mailboxes" -> "email_addresses" [label="email_address_id"];
+"imap_mailboxes" -> "imap_servers" [label="imap_server_id"];
+"pgp_subkeys" -> "pgp_public_keys" [label="pgp_public_key_id"];
+"imap_mailbox_pgp_keys" -> "imap_mailboxes" [label="imap_mailbox_id"];
+"imap_mailbox_pgp_keys" -> "pgp_public_keys" [label="pgp_public_key_id"];
+"imap_server_certificates" -> "imap_servers" [label="imap_server_id"];
+"imap_server_certificates" -> "tls_certificates" [label="certificate_id"];
+"imap_tls_approved_pins" -> "imap_servers" [label="imap_server_id"];
+"imap_delivery_state" -> "imap_mailboxes" [label="imap_mailbox_id"];
+"imap_delivery_state" -> "imap_mailboxes" [style=dashed,label="imap_mailbox_id · logical"];
+}
