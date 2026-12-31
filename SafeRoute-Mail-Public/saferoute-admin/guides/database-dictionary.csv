@@ -1,0 +1,281 @@
+table,column,definition,nullable,default,description,source
+admin_imap_conversion_state,conversion_token,CHAR(64),No,Not specified,Identifier used to reconcile a conversion and its verified copy.,database/install.sql
+admin_imap_conversion_state,imap_mailbox_id,INT,No,Not specified,Identifies the IMAP mailbox associated with this row.,database/install.sql
+admin_imap_conversion_state,source_folder,VARBINARY(255),No,Not specified,Source IMAP folder for the observed or converted message.,database/install.sql
+admin_imap_conversion_state,source_uidvalidity,BIGINT UNSIGNED,No,Not specified,Source-folder identity epoch used with the message UID.,database/install.sql
+admin_imap_conversion_state,source_uid,BIGINT UNSIGNED,No,Not specified,Message UID in the source folder; interpret with UIDVALIDITY.,database/install.sql
+admin_imap_conversion_state,destination_folder,VARBINARY(255),No,Not specified,Target IMAP folder for delivery or a verified copy.,database/install.sql
+admin_imap_conversion_state,conversion_mode,"ENUM('encrypt','decrypt')",No,Not specified,Conversion mode. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_imap_conversion_state,state,"ENUM('pending','appending','uncertain','accepted_unverified','verified')",No,'pending',State. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_imap_conversion_state,destination_uidvalidity,BIGINT UNSIGNED,Not stated,Not specified,Destination-folder identity epoch used with its UID.,database/install.sql
+admin_imap_conversion_state,destination_uid,BIGINT UNSIGNED,Not stated,Not specified,Message UID assigned in the destination folder.,database/install.sql
+admin_imap_conversion_state,destination_sha256,CHAR(64),Not stated,Not specified,SHA-256 digest of destination.,database/install.sql
+admin_imap_conversion_state,operation_uuid,CHAR(36),No,Not specified,Correlates events and delivery state for a single operation.,database/install.sql
+admin_imap_conversion_state,created_at,DATETIME(6),No,CURRENT_TIMESTAMP(6),Record creation time.,database/install.sql
+admin_imap_conversion_state,updated_at,DATETIME(6),No,CURRENT_TIMESTAMP(6),Most recent update time.,database/install.sql
+admin_pgp_certificates,id,BIGINT UNSIGNED,Not stated,Not specified,Row identifier.,database/install.sql
+admin_pgp_certificates,fingerprint,VARCHAR(64),No,Not specified,Identifier for the referenced public key or certificate; compare the full value.,database/install.sql
+admin_pgp_certificates,material_sha256,CHAR(64),No,Not specified,SHA-256 digest of material.,database/install.sql
+admin_pgp_certificates,public_armor,MEDIUMTEXT,No,Not specified,Public armor. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_certificates,key_metadata,JSON,No,Not specified,Key metadata. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_certificates,first_seen,DATETIME(6),No,CURRENT_TIMESTAMP(6),First seen. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_certificates,last_seen,DATETIME(6),No,CURRENT_TIMESTAMP(6),Last seen. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_conversion_checks,id,BIGINT UNSIGNED,Not stated,Not specified,Row identifier.,database/install.sql
+admin_pgp_conversion_checks,conversion_token,CHAR(64),No,Not specified,Identifier used to reconcile a conversion and its verified copy.,database/install.sql
+admin_pgp_conversion_checks,imap_mailbox_id,INT,No,Not specified,Identifies the IMAP mailbox associated with this row.,database/install.sql
+admin_pgp_conversion_checks,source_folder,VARBINARY(255),No,Not specified,Source IMAP folder for the observed or converted message.,database/install.sql
+admin_pgp_conversion_checks,source_uidvalidity,BIGINT UNSIGNED,No,Not specified,Source-folder identity epoch used with the message UID.,database/install.sql
+admin_pgp_conversion_checks,source_uid,BIGINT UNSIGNED,No,Not specified,Message UID in the source folder; interpret with UIDVALIDITY.,database/install.sql
+admin_pgp_conversion_checks,source_message_sha256,CHAR(64),No,Not specified,SHA-256 digest of source message.,database/install.sql
+admin_pgp_conversion_checks,sender_claim,VARCHAR(320),Not stated,Not specified,Sender claim. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_conversion_checks,header_date_utc,DATETIME,Not stated,Not specified,Header date utc. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_conversion_checks,outcome,"ENUM('verified','unsigned','missing_signer','invalid','blocked','verify_only')",No,Not specified,Outcome. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_conversion_checks,signature_metadata,JSON,No,Not specified,Signature metadata. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_conversion_checks,browser_assertion,TINYINT(1),No,1,Browser assertion. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_conversion_checks,operation_uuid,CHAR(36),No,Not specified,Correlates events and delivery state for a single operation.,database/install.sql
+admin_pgp_conversion_checks,checked_at,DATETIME(6),No,CURRENT_TIMESTAMP(6),Timestamp for checked. Check source and database session timezone.,database/install.sql
+admin_pgp_key_ids,certificate_id,BIGINT UNSIGNED,No,Not specified,Identifier for certificate. Review the supplied foreign keys and migration definitions for enforcement.,database/install.sql
+admin_pgp_key_ids,key_id,CHAR(16),No,Not specified,Identifier for key. Review the supplied foreign keys and migration definitions for enforcement.,database/install.sql
+admin_pgp_key_ids,fingerprint,VARCHAR(64),No,Not specified,Identifier for the referenced public key or certificate; compare the full value.,database/install.sql
+admin_pgp_observations,id,BIGINT UNSIGNED,Not stated,Not specified,Row identifier.,database/install.sql
+admin_pgp_observations,certificate_id,BIGINT UNSIGNED,No,Not specified,Identifier for certificate. Review the supplied foreign keys and migration definitions for enforcement.,database/install.sql
+admin_pgp_observations,observation_hash,CHAR(64),No,Not specified,Observation hash. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_observations,source_type,"ENUM('imap','browser_decrypted','repository')",No,Not specified,Source type. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_observations,imap_mailbox_id,INT,Not stated,Not specified,Identifies the IMAP mailbox associated with this row.,database/install.sql
+admin_pgp_observations,imap_server_host,VARCHAR(255),Not stated,Not specified,Imap server host. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_observations,imap_username,VARCHAR(320),Not stated,Not specified,Imap username. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_observations,source_folder,VARBINARY(255),Not stated,Not specified,Source IMAP folder for the observed or converted message.,database/install.sql
+admin_pgp_observations,source_uidvalidity,BIGINT UNSIGNED,Not stated,Not specified,Source-folder identity epoch used with the message UID.,database/install.sql
+admin_pgp_observations,source_uid,BIGINT UNSIGNED,Not stated,Not specified,Message UID in the source folder; interpret with UIDVALIDITY.,database/install.sql
+admin_pgp_observations,source_message_sha256,CHAR(64),Not stated,Not specified,SHA-256 digest of source message.,database/install.sql
+admin_pgp_observations,message_id,VARCHAR(998),Not stated,Not specified,Identifier for message. Review the supplied foreign keys and migration definitions for enforcement.,database/install.sql
+admin_pgp_observations,message_from,TEXT,Not stated,Not specified,Message from. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_observations,message_to,TEXT,Not stated,Not specified,Message to. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_observations,message_cc,TEXT,Not stated,Not specified,Message cc. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_observations,header_date,VARCHAR(255),Not stated,Not specified,Header date. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_observations,header_date_utc,DATETIME,Not stated,Not specified,Header date utc. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_observations,repository_id,SMALLINT UNSIGNED,Not stated,Not specified,Identifier for repository. Review the supplied foreign keys and migration definitions for enforcement.,database/install.sql
+admin_pgp_observations,lookup_kind,VARCHAR(16),Not stated,Not specified,Lookup kind. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_observations,lookup_value,VARCHAR(320),Not stated,Not specified,Lookup value. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_observations,repository_evidence,VARCHAR(255),Not stated,Not specified,Repository evidence. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_observations,observed_at,DATETIME(6),No,CURRENT_TIMESTAMP(6),Timestamp for observed. Check source and database session timezone.,database/install.sql
+admin_pgp_observations,last_seen,DATETIME(6),No,CURRENT_TIMESTAMP(6),Last seen. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_repositories,id,SMALLINT UNSIGNED,Not stated,Not specified,Row identifier.,database/install.sql
+admin_pgp_repositories,repository_code,VARCHAR(40),No,Not specified,Repository code. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_repositories,display_name,VARCHAR(100),No,Not specified,Display name. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_repositories,base_url,VARCHAR(255),No,Not specified,Base url. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_repositories,retrieval_method,"ENUM('vks_https','hkp_https')",No,Not specified,Retrieval method. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_repositories,lookup_methods,VARCHAR(100),No,Not specified,Lookup methods. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_repositories,trust_evidence,VARCHAR(255),No,Not specified,Trust evidence. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_repositories,enabled,TINYINT(1),No,1,Enabled. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_repositories,created_at,DATETIME(6),No,CURRENT_TIMESTAMP(6),Record creation time.,database/install.sql
+admin_pgp_trust_decisions,fingerprint,VARCHAR(64),No,Not specified,Identifier for the referenced public key or certificate; compare the full value.,database/install.sql
+admin_pgp_trust_decisions,sender_claim,VARCHAR(320),No,Not specified,Sender claim. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_trust_decisions,decision,"ENUM('trusted','use_untrusted','rejected')",No,Not specified,Decision. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_trust_decisions,decided_by,VARCHAR(255),No,Not specified,Decided by. Verify the field use in the corresponding application and migration source.,database/install.sql
+admin_pgp_trust_decisions,decided_at,DATETIME(6),No,CURRENT_TIMESTAMP(6),Timestamp for decided. Check source and database session timezone.,database/install.sql
+domains,id,int(11),No,Not specified,PK,database/install.sql
+domains,domain_name_or_tld,text,No,Not specified,"Example: for domain.com, one entry will contain com as the domain_name_or_tld entry. Then, another table entry row will populate domain_id_parent referencing the tld entry (.com), and contain the text: domain, as the domain_name_or_tld value.",database/install.sql
+domains,created_at,timestamp,No,current_timestamp(),Record creation time.,database/install.sql
+domains,domain_id_parent,int(11),Not stated,NULL,"References an entry in the domains table to serve as the parent domain, making this entry a subdomain-dot of the referenced domain name entry. A tld specified in the domain_name_or_tld will have a null value in this column, to indicate that there is no parent domain for a tld.",database/install.sql
+email_addresses,id,int(11),No,Not specified,Primary key,database/install.sql
+email_addresses,domain_id_at,int(11),No,Not specified,"At suffix of email address, including domain name(s) and TLD",database/install.sql
+email_addresses,user_portion,text,No,Not specified,Local/user portion of the email address,database/install.sql
+email_addresses,created_at,timestamp,No,current_timestamp(),Record creation timestamp,database/install.sql
+email_addresses,expires_at,timestamp,Not stated,NULL,Optional expiration timestamp,database/install.sql
+email_addresses,user_portion_hash,binary(32),Not stated,Not specified,Internal SHA-256 key used to enforce full user_portion uniqueness,database/install.sql
+filters,id,int(11),No,Not specified,Primary key,database/install.sql
+filters,email_address_regex_match,text,No,'/^[a-zA-Z0-9.!#$%&\',Default matches a valid email pattern (HTML5 specification),database/install.sql
+filters,description,text,Not stated,NULL,Purpose of filter entry,database/install.sql
+filters,created_at,timestamp,No,current_timestamp(),Record creation timestamp,database/install.sql
+filters,sort_order,int(11),Not stated,0,Sort order,database/install.sql
+forwarder_import_exceptions,id,int(11),No,Not specified,Row identifier.,database/install.sql
+forwarder_import_exceptions,source_email,varchar(320),No,Not specified,Source email. Verify the field use in the corresponding application and migration source.,database/install.sql
+forwarder_import_exceptions,cpanel_action,text,No,Not specified,Cpanel action. Verify the field use in the corresponding application and migration source.,database/install.sql
+forwarder_import_exceptions,description,text,No,Not specified,Description. Verify the field use in the corresponding application and migration source.,database/install.sql
+forwarder_import_exceptions,created_at,timestamp,No,current_timestamp(),Record creation time.,database/install.sql
+forwarder_log,id,BIGINT UNSIGNED,No,Not specified,Row identifier.,database/install.sql
+forwarder_log,logged_at,DATETIME(6),No,CURRENT_TIMESTAMP(6),UTC time at which the application wrote the log event.,database/install.sql
+forwarder_log,subsystem,"ENUM('runtime','routing','credential','pgp','tls','imap','email_delivery')",No,Not specified,Subsystem. Verify the field use in the corresponding application and migration source.,database/install.sql
+forwarder_log,log_level,"ENUM('critical','error','warning','status','debug')",No,Not specified,Severity used by log filtering and retention-aware troubleshooting.,database/install.sql
+forwarder_log,operation_uuid,CHAR(36),No,Not specified,Correlates events and delivery state for a single operation.,database/install.sql
+forwarder_log,imap_mailbox_id,INT,Not stated,Not specified,Identifies the IMAP mailbox associated with this row.,database/install.sql
+forwarder_log,imap_server_id,INT,Not stated,Not specified,Identifies the configured IMAP server.,database/install.sql
+forwarder_log,event_code,VARCHAR(80),No,Not specified,Stable event identifier used to correlate and search logs.,database/install.sql
+forwarder_log,detail,JSON,Not stated,Not specified,Detail. Verify the field use in the corresponding application and migration source.,database/install.sql
+forwarder_log,legacy_id,BIGINT UNSIGNED,Not stated,Not specified,Identifier for legacy. Review the supplied foreign keys and migration definitions for enforcement.,database/install.sql
+forwarder_log_retention,id,TINYINT UNSIGNED CHECK (id=1),Not stated,Not specified,Row identifier.,database/install.sql
+forwarder_log_retention,last_completed_at,DATETIME(6),Not stated,Not specified,Timestamp for last completed. Check source and database session timezone.,database/install.sql
+forwarders,id,int(11),No,Not specified,Primary key,database/install.sql
+forwarders,id_email_address_from,int(11),No,Not specified,Source email_addresses.id,database/install.sql
+forwarders,id_email_address_to,int(11),No,Not specified,Destination email_addresses.id,database/install.sql
+forwarders,id_ruleset,int(11),No,Not specified,References ruleset.id,database/install.sql
+forwarders,created_at,timestamp,No,current_timestamp(),Record creation timestamp,database/install.sql
+forwarders,expires_at,timestamp,Not stated,NULL,Optional expiration timestamp,database/install.sql
+forwarders,forwarder_id_replaced_by,int(11),Not stated,NULL,Successor forwarder ID; NULL means not replaced,database/install.sql
+forwarders,description,text,No,Not specified,Description of the forwarding rule,database/install.sql
+imap_delivery_state,id,BIGINT UNSIGNED,No,Not specified,Row identifier.,database/install.sql
+imap_delivery_state,delivery_token,CHAR(64),No,Not specified,Delivery token. Verify the field use in the corresponding application and migration source.,database/install.sql
+imap_delivery_state,imap_mailbox_id,INT,No,Not specified,Identifies the IMAP mailbox associated with this row.,database/install.sql
+imap_delivery_state,operation_uuid,CHAR(36),No,Not specified,Correlates events and delivery state for a single operation.,database/install.sql
+imap_delivery_state,state,"ENUM('pending','appending','accepted','uncertain')",No,'pending',State. Verify the field use in the corresponding application and migration source.,database/install.sql
+imap_delivery_state,outer_message_id,VARCHAR(255),No,Not specified,Identifier for outer message. Review the supplied foreign keys and migration definitions for enforcement.,database/install.sql
+imap_delivery_state,uidvalidity,BIGINT UNSIGNED,Not stated,Not specified,Folder identity epoch. A change invalidates previously stored UIDs.,database/install.sql
+imap_delivery_state,message_uid,BIGINT UNSIGNED,Not stated,Not specified,Message uid. Verify the field use in the corresponding application and migration source.,database/install.sql
+imap_delivery_state,created_at,DATETIME(6),Not stated,CURRENT_TIMESTAMP(6),Record creation time.,database/install.sql
+imap_delivery_state,updated_at,DATETIME(6),Not stated,CURRENT_TIMESTAMP(6),Most recent update time.,database/install.sql
+imap_mailbox_pgp_keys,id,INT,No,Not specified,Row identifier.,database/install.sql
+imap_mailbox_pgp_keys,imap_mailbox_id,INT,No,Not specified,Identifies the IMAP mailbox associated with this row.,database/install.sql
+imap_mailbox_pgp_keys,pgp_public_key_id,INT,No,Not specified,Identifier for pgp public key. Review the supplied foreign keys and migration definitions for enforcement.,database/install.sql
+imap_mailbox_pgp_keys,key_role,"ENUM('recipient','recovery')",No,'recipient',Key role. Verify the field use in the corresponding application and migration source.,database/install.sql
+imap_mailbox_pgp_keys,is_preferred,TINYINT(1),No,0,Indicator for preferred. Review its declared type and constraints.,database/install.sql
+imap_mailbox_pgp_keys,is_enabled,TINYINT(1),No,0,"Whether the configured record is enabled, subject to application checks.",database/install.sql
+imap_mailbox_pgp_keys,approved_at,DATETIME,Not stated,Not specified,Timestamp for approved. Check source and database session timezone.,database/install.sql
+imap_mailbox_pgp_keys,approved_by,VARCHAR(128),Not stated,Not specified,Approved by. Verify the field use in the corresponding application and migration source.,database/install.sql
+imap_mailbox_pgp_keys,effective_from,DATETIME,No,CURRENT_TIMESTAMP,Effective from. Verify the field use in the corresponding application and migration source.,database/install.sql
+imap_mailbox_pgp_keys,effective_until,DATETIME,Not stated,Not specified,Effective until. Verify the field use in the corresponding application and migration source.,database/install.sql
+imap_mailbox_pgp_keys,revoked_at,DATETIME,Not stated,Not specified,Timestamp for revoked. Check source and database session timezone.,database/install.sql
+imap_mailbox_pgp_keys,created_at,DATETIME,Not stated,CURRENT_TIMESTAMP,Record creation time.,database/install.sql
+imap_mailbox_pgp_keys,description,TEXT,Not stated,Not specified,Description. Verify the field use in the corresponding application and migration source.,database/install.sql
+imap_mailboxes,id,INT,No,Not specified,Row identifier.,database/install.sql
+imap_mailboxes,email_address_id,INT,No,Not specified,Identifier for email address. Review the supplied foreign keys and migration definitions for enforcement.,database/install.sql
+imap_mailboxes,imap_server_id,INT,No,Not specified,Identifies the configured IMAP server.,database/install.sql
+imap_mailboxes,username,VARCHAR(320),No,Not specified,Account name sent to the IMAP service.,database/install.sql
+imap_mailboxes,authentication_type,"ENUM('password','oauth2','app_password')",No,'password',Authentication method used for the mailbox.,database/install.sql
+imap_mailboxes,credential_reference,VARCHAR(128),Not stated,Not specified,Credential reference. Verify the field use in the corresponding application and migration source.,database/install.sql
+imap_mailboxes,destination_folder,VARCHAR(255),No,'INBOX',Target IMAP folder for delivery or a verified copy.,database/install.sql
+imap_mailboxes,description,TEXT,Not stated,Not specified,Description. Verify the field use in the corresponding application and migration source.,database/install.sql
+imap_mailboxes,is_enabled,TINYINT(1),No,0,"Whether the configured record is enabled, subject to application checks.",database/install.sql
+imap_mailboxes,last_verified_at,TIMESTAMP,Not stated,Not specified,Timestamp for last verified. Check source and database session timezone.,database/install.sql
+imap_mailboxes,created_at,TIMESTAMP,Not stated,CURRENT_TIMESTAMP,Record creation time.,database/install.sql
+imap_mailboxes,updated_at,TIMESTAMP,Not stated,CURRENT_TIMESTAMP,Most recent update time.,database/install.sql
+imap_mailboxes,expires_at,TIMESTAMP,Not stated,Not specified,Timestamp for expires. Check source and database session timezone.,database/install.sql
+imap_server_certificates,id,INT,No,Not specified,Row identifier.,database/install.sql
+imap_server_certificates,imap_server_id,INT,No,Not specified,Identifies the configured IMAP server.,database/install.sql
+imap_server_certificates,certificate_id,INT,No,Not specified,Identifier for certificate. Review the supplied foreign keys and migration definitions for enforcement.,database/install.sql
+imap_server_certificates,chain_fingerprint_sha256,CHAR(64),No,Not specified,SHA-256 digest of chain fingerprint.,database/install.sql
+imap_server_certificates,chain_position,SMALLINT UNSIGNED,No,Not specified,Chain position. Verify the field use in the corresponding application and migration source.,database/install.sql
+imap_server_certificates,certificate_role,"ENUM('leaf','intermediate','root','unknown')",No,'unknown',Certificate role. Verify the field use in the corresponding application and migration source.,database/install.sql
+imap_server_certificates,first_seen_at,DATETIME,Not stated,CURRENT_TIMESTAMP,Timestamp for first seen. Check source and database session timezone.,database/install.sql
+imap_server_certificates,last_seen_at,DATETIME,Not stated,CURRENT_TIMESTAMP,Timestamp for last seen. Check source and database session timezone.,database/install.sql
+imap_servers,id,INT,No,Not specified,Row identifier.,database/install.sql
+imap_servers,hostname,VARCHAR(253),No,Not specified,Hostname used for the IMAP connection and certificate verification.,database/install.sql
+imap_servers,port,SMALLINT UNSIGNED,No,993,TCP port on the configured IMAP server.,database/install.sql
+imap_servers,encryption_type,"ENUM('implicit_tls','starttls')",No,'implicit_tls',IMAP transport mode selected for the server connection.,database/install.sql
+imap_servers,timeout_seconds,SMALLINT UNSIGNED,No,20,Timeout seconds. Verify the field use in the corresponding application and migration source.,database/install.sql
+imap_servers,description,TEXT,Not stated,Not specified,Description. Verify the field use in the corresponding application and migration source.,database/install.sql
+imap_servers,is_enabled,TINYINT(1),No,0,"Whether the configured record is enabled, subject to application checks.",database/install.sql
+imap_servers,created_at,TIMESTAMP,Not stated,CURRENT_TIMESTAMP,Record creation time.,database/install.sql
+imap_servers,updated_at,TIMESTAMP,Not stated,CURRENT_TIMESTAMP,Most recent update time.,database/install.sql
+imap_tls_approved_pins,id,INT,No,Not specified,Row identifier.,database/install.sql
+imap_tls_approved_pins,imap_server_id,INT,No,Not specified,Identifies the configured IMAP server.,database/install.sql
+imap_tls_approved_pins,pin_type,"ENUM('certificate','spki')",No,Not specified,Pin type. Verify the field use in the corresponding application and migration source.,database/install.sql
+imap_tls_approved_pins,fingerprint_sha256,CHAR(64),No,Not specified,SHA-256 digest of fingerprint.,database/install.sql
+imap_tls_approved_pins,approved_at,DATETIME,No,Not specified,Timestamp for approved. Check source and database session timezone.,database/install.sql
+imap_tls_approved_pins,approved_by,VARCHAR(128),No,Not specified,Approved by. Verify the field use in the corresponding application and migration source.,database/install.sql
+imap_tls_approved_pins,effective_until,DATETIME,Not stated,Not specified,Effective until. Verify the field use in the corresponding application and migration source.,database/install.sql
+imap_tls_approved_pins,revoked_at,DATETIME,Not stated,Not specified,Timestamp for revoked. Check source and database session timezone.,database/install.sql
+pgp_public_keys,id,INT,No,Not specified,Row identifier.,database/install.sql
+pgp_public_keys,fingerprint,VARCHAR(64),No,Not specified,Identifier for the referenced public key or certificate; compare the full value.,database/install.sql
+pgp_public_keys,key_version,TINYINT UNSIGNED,No,4,Key version. Verify the field use in the corresponding application and migration source.,database/install.sql
+pgp_public_keys,key_id,VARCHAR(16),Not stated,Not specified,Identifier for key. Review the supplied foreign keys and migration definitions for enforcement.,database/install.sql
+pgp_public_keys,public_key_armored,MEDIUMTEXT,No,Not specified,Shareable ASCII-armored public-key data.,database/install.sql
+pgp_public_keys,key_material_sha256,CHAR(64),No,Not specified,SHA-256 digest of key material.,database/install.sql
+pgp_public_keys,primary_user_id,TEXT,Not stated,Not specified,Identifier for primary user. Review the supplied foreign keys and migration definitions for enforcement.,database/install.sql
+pgp_public_keys,public_key_algorithm,VARCHAR(64),Not stated,Not specified,Public key algorithm. Verify the field use in the corresponding application and migration source.,database/install.sql
+pgp_public_keys,key_bits,INT UNSIGNED,Not stated,Not specified,Key bits. Verify the field use in the corresponding application and migration source.,database/install.sql
+pgp_public_keys,elliptic_curve,VARCHAR(64),Not stated,Not specified,Elliptic curve. Verify the field use in the corresponding application and migration source.,database/install.sql
+pgp_public_keys,key_created_at,DATETIME,No,Not specified,Timestamp for key created. Check source and database session timezone.,database/install.sql
+pgp_public_keys,key_expires_at,DATETIME,Not stated,Not specified,Timestamp for key expires. Check source and database session timezone.,database/install.sql
+pgp_public_keys,is_revoked,TINYINT(1),No,0,Recorded revocation indicator. Check provenance and current validity.,database/install.sql
+pgp_public_keys,revoked_at,DATETIME,Not stated,Not specified,Timestamp for revoked. Check source and database session timezone.,database/install.sql
+pgp_public_keys,is_disabled,TINYINT(1),No,0,Indicator for disabled. Review its declared type and constraints.,database/install.sql
+pgp_public_keys,verification_method,"ENUM('unverified','manual_fingerprint','trusted_signature','verified_directory','administrator_provisioned')",No,'unverified',Verification method. Verify the field use in the corresponding application and migration source.,database/install.sql
+pgp_public_keys,verified_at,DATETIME,Not stated,Not specified,Timestamp for verified. Check source and database session timezone.,database/install.sql
+pgp_public_keys,verified_by,VARCHAR(128),Not stated,Not specified,Verified by. Verify the field use in the corresponding application and migration source.,database/install.sql
+pgp_public_keys,imported_at,DATETIME,Not stated,CURRENT_TIMESTAMP,Timestamp for imported. Check source and database session timezone.,database/install.sql
+pgp_public_keys,last_refreshed_at,DATETIME,Not stated,Not specified,Timestamp for last refreshed. Check source and database session timezone.,database/install.sql
+pgp_public_keys,description,TEXT,Not stated,Not specified,Description. Verify the field use in the corresponding application and migration source.,database/install.sql
+pgp_subkeys,id,INT,No,Not specified,Row identifier.,database/install.sql
+pgp_subkeys,pgp_public_key_id,INT,No,Not specified,Identifier for pgp public key. Review the supplied foreign keys and migration definitions for enforcement.,database/install.sql
+pgp_subkeys,fingerprint,VARCHAR(64),No,Not specified,Identifier for the referenced public key or certificate; compare the full value.,database/install.sql
+pgp_subkeys,key_id,VARCHAR(16),Not stated,Not specified,Identifier for key. Review the supplied foreign keys and migration definitions for enforcement.,database/install.sql
+pgp_subkeys,public_key_algorithm,VARCHAR(64),Not stated,Not specified,Public key algorithm. Verify the field use in the corresponding application and migration source.,database/install.sql
+pgp_subkeys,key_bits,INT UNSIGNED,Not stated,Not specified,Key bits. Verify the field use in the corresponding application and migration source.,database/install.sql
+pgp_subkeys,elliptic_curve,VARCHAR(64),Not stated,Not specified,Elliptic curve. Verify the field use in the corresponding application and migration source.,database/install.sql
+pgp_subkeys,can_encrypt,TINYINT(1),No,0,Can encrypt. Verify the field use in the corresponding application and migration source.,database/install.sql
+pgp_subkeys,can_sign,TINYINT(1),No,0,Can sign. Verify the field use in the corresponding application and migration source.,database/install.sql
+pgp_subkeys,can_authenticate,TINYINT(1),No,0,Can authenticate. Verify the field use in the corresponding application and migration source.,database/install.sql
+pgp_subkeys,can_certify,TINYINT(1),No,0,Can certify. Verify the field use in the corresponding application and migration source.,database/install.sql
+pgp_subkeys,key_created_at,DATETIME,No,Not specified,Timestamp for key created. Check source and database session timezone.,database/install.sql
+pgp_subkeys,key_expires_at,DATETIME,Not stated,Not specified,Timestamp for key expires. Check source and database session timezone.,database/install.sql
+pgp_subkeys,is_revoked,TINYINT(1),No,0,Recorded revocation indicator. Check provenance and current validity.,database/install.sql
+pgp_subkeys,is_disabled,TINYINT(1),No,0,Indicator for disabled. Review its declared type and constraints.,database/install.sql
+pgp_subkeys,last_refreshed_at,DATETIME,Not stated,Not specified,Timestamp for last refreshed. Check source and database session timezone.,database/install.sql
+quick_extension_formats,digits_per_group,TINYINT UNSIGNED,Not stated,Not specified,Number of decimal digits in each random suffix group.,database/install.sql
+quick_extension_formats,suffix_pattern,VARCHAR(100),No,Not specified,Anchored allowed randomized extension pattern used by Quick Add.,database/install.sql
+rules,id,int(11),No,Not specified,Primary key,database/install.sql
+rules,comparison_type,"enum('matches','does not match')",No,Not specified,Whether the associated filter must match or must not match,database/install.sql
+rules,filter_id,int(11),No,Not specified,References filters.id,database/install.sql
+rules,created_at,timestamp,No,current_timestamp(),Record creation timestamp,database/install.sql
+ruleset,id,int(11),No,Not specified,Primary key,database/install.sql
+ruleset,filter_id,int(11),No,Not specified,References filters.id,database/install.sql
+ruleset,filter_order,int(11),No,0,Order in which the filter is evaluated,database/install.sql
+ruleset,description,text,No,Not specified,Description of this ruleset/filter assignment,database/install.sql
+ruleset,created_at,timestamp,No,current_timestamp(),Record creation timestamp,database/install.sql
+security_credentials,id,INT,No,Not specified,Row identifier.,database/install.sql
+security_credentials,credential_name,VARCHAR(128),No,Not specified,Credential name. Verify the field use in the corresponding application and migration source.,database/install.sql
+security_credentials,credential_type,"ENUM('imap_password','imap_app_password','imap_oauth2','smtp_password','smtp_oauth2','pgp_private_key','pgp_private_key_passphrase','database_password','tls_client_private_key')",No,Not specified,Credential type. Verify the field use in the corresponding application and migration source.,database/install.sql
+security_credentials,storage_type,"ENUM('protected_file','encrypted_database','external_vault','environment_variable')",No,'protected_file',Storage type. Verify the field use in the corresponding application and migration source.,database/install.sql
+security_credentials,secret_reference,VARCHAR(512),No,Not specified,Secret reference. Verify the field use in the corresponding application and migration source.,database/install.sql
+security_credentials,description,TEXT,Not stated,Not specified,Description. Verify the field use in the corresponding application and migration source.,database/install.sql
+security_credentials,is_enabled,TINYINT(1),No,0,"Whether the configured record is enabled, subject to application checks.",database/install.sql
+security_credentials,created_at,DATETIME,Not stated,CURRENT_TIMESTAMP,Record creation time.,database/install.sql
+security_credentials,updated_at,DATETIME,Not stated,CURRENT_TIMESTAMP,Most recent update time.,database/install.sql
+security_credentials,last_verified_at,DATETIME,Not stated,Not specified,Timestamp for last verified. Check source and database session timezone.,database/install.sql
+security_credentials,expires_at,DATETIME,Not stated,Not specified,Timestamp for expires. Check source and database session timezone.,database/install.sql
+security_credentials,revoked_at,DATETIME,Not stated,Not specified,Timestamp for revoked. Check source and database session timezone.,database/install.sql
+tls_certificates,id,INT,No,Not specified,Row identifier.,database/install.sql
+tls_certificates,certificate_pem,MEDIUMTEXT,No,Not specified,Certificate pem. Verify the field use in the corresponding application and migration source.,database/install.sql
+tls_certificates,certificate_fingerprint_sha256,CHAR(64),No,Not specified,SHA-256 digest of certificate fingerprint.,database/install.sql
+tls_certificates,public_key_fingerprint_sha256,CHAR(64),No,Not specified,SHA-256 digest of public key fingerprint.,database/install.sql
+tls_certificates,subject_dn,TEXT,Not stated,Not specified,Subject dn. Verify the field use in the corresponding application and migration source.,database/install.sql
+tls_certificates,issuer_dn,TEXT,Not stated,Not specified,Issuer dn. Verify the field use in the corresponding application and migration source.,database/install.sql
+tls_certificates,serial_number,VARCHAR(256),Not stated,Not specified,Serial number. Verify the field use in the corresponding application and migration source.,database/install.sql
+tls_certificates,subject_alternative_names,TEXT,Not stated,Not specified,Subject alternative names. Verify the field use in the corresponding application and migration source.,database/install.sql
+tls_certificates,signature_algorithm,VARCHAR(128),Not stated,Not specified,Signature algorithm. Verify the field use in the corresponding application and migration source.,database/install.sql
+tls_certificates,public_key_algorithm,VARCHAR(64),Not stated,Not specified,Public key algorithm. Verify the field use in the corresponding application and migration source.,database/install.sql
+tls_certificates,public_key_bits,INT UNSIGNED,Not stated,Not specified,Public key bits. Verify the field use in the corresponding application and migration source.,database/install.sql
+tls_certificates,valid_from,DATETIME,No,Not specified,Valid from. Verify the field use in the corresponding application and migration source.,database/install.sql
+tls_certificates,valid_until,DATETIME,No,Not specified,Valid until. Verify the field use in the corresponding application and migration source.,database/install.sql
+tls_certificates,is_ca,TINYINT(1),Not stated,Not specified,Indicator for ca. Review its declared type and constraints.,database/install.sql
+tls_certificates,first_seen_at,DATETIME,Not stated,CURRENT_TIMESTAMP,Timestamp for first seen. Check source and database session timezone.,database/install.sql
+tls_certificates,last_seen_at,DATETIME,Not stated,CURRENT_TIMESTAMP,Timestamp for last seen. Check source and database session timezone.,database/install.sql
+admin_pgp_conversion_checks,destination_folder,VARBINARY(255) NULL AFTER source_uid,See ALTER,See ALTER,Target IMAP folder for delivery or a verified copy. Added by migration; inspect the SQL statement.,database/install.sql
+forwarder_log,bulk_session,"CHAR(36) CHARACTER SET ascii COLLATE ascii_bin GENERATED ALWAYS AS (COALESCE(JSON_VALUE(detail,'$.reprocess_job'), JSON_VALUE(detail,'$.bulk_session'))) PERSISTENT",See ALTER,See ALTER,Bulk session. Verify the field use in the corresponding application and migration source. Added by migration; inspect the SQL statement.,database/install.sql
+forwarder_log,quick_recipient,"VARCHAR(254) GENERATED ALWAYS AS (LEFT(CASE WHEN event_code='DELIVERY_RESULT' THEN JSON_VALUE(detail,'$.ingress_recipient') WHEN event_code='ENVELOPE_RECEIVED' THEN JSON_VALUE(detail,'$.source') ELSE NULL END,254)) PERSISTENT",See ALTER,See ALTER,Generated ingress recipient from retained log detail; supports exact-address activity lookup. Added by migration; inspect the SQL statement.,database/install.sql
+forwarders,allow_unencrypted_fallback,TINYINT(1) NOT NULL DEFAULT 0 COMMENT 'Explicitly authorize operational PGP failure fallback for this forwarding rule',See ALTER,See ALTER,Rule-level authorization considered together with mailbox and global fallback policy. Added by migration; inspect the SQL statement.,database/install.sql
+forwarders,quick_changed_at,DATETIME(6) NULL COMMENT 'UTC time of the last actual administrative activation state change',See ALTER,See ALTER,UTC timestamp of the last actual activation transition. Added by migration; inspect the SQL statement.,database/install.sql
+imap_delivery_state,accepted_priority,INT NULL DEFAULT NULL COMMENT 'ruleset.filter_order of group that durably used this accepted delivery',See ALTER,See ALTER,Priority of the delivery group recorded as accepted. Added by migration; inspect the SQL statement.,database/install.sql
+imap_delivery_state,reprocess_lineage,CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,See ALTER,See ALTER,Reprocess lineage. Verify the field use in the corresponding application and migration source. Added by migration; inspect the SQL statement.,database/install.sql
+imap_delivery_state,reprocess_recipient,VARCHAR(254) CHARACTER SET ascii COLLATE ascii_bin NULL,See ALTER,See ALTER,Reprocess recipient. Verify the field use in the corresponding application and migration source. Added by migration; inspect the SQL statement.,database/install.sql
+imap_delivery_state,reprocess_physical,CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,See ALTER,See ALTER,Reprocess physical. Verify the field use in the corresponding application and migration source. Added by migration; inspect the SQL statement.,database/install.sql
+imap_delivery_state,reprocess_original_sha256,CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,See ALTER,See ALTER,SHA-256 digest of reprocess original. Added by migration; inspect the SQL statement.,database/install.sql
+imap_delivery_state,reprocess_stored_sha256,CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,See ALTER,See ALTER,SHA-256 digest of reprocess stored. Added by migration; inspect the SQL statement.,database/install.sql
+imap_delivery_state,reprocess_removal_state,"ENUM('retained','removing','removed') NOT NULL DEFAULT 'retained'",See ALTER,See ALTER,Reprocess removal state. Verify the field use in the corresponding application and migration source. Added by migration; inspect the SQL statement.,database/install.sql
+imap_delivery_state,reprocess_removal_operation,CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NULL,See ALTER,See ALTER,Reprocess removal operation. Verify the field use in the corresponding application and migration source. Added by migration; inspect the SQL statement.,database/install.sql
+imap_delivery_state,reprocess_removal_at,DATETIME(6) NULL,See ALTER,See ALTER,Timestamp for reprocess removal. Check source and database session timezone. Added by migration; inspect the SQL statement.,database/install.sql
+imap_mailboxes,imap_password,"BLOB NULL COMMENT 'Plaintext pending first use, then authenticated ciphertext envelope'",See ALTER,See ALTER,Mailbox credential storage. Its encryption marker and timestamp indicate the expected storage state. Added by migration; inspect the SQL statement.,database/install.sql
+imap_mailboxes,password_encrypted_at,DATETIME(6) NULL COMMENT 'UTC,See ALTER,See ALTER,Time at which the mailbox password was recorded as encrypted. Added by migration; inspect the SQL statement.,database/install.sql
+imap_mailboxes,pgp_expose_original_subject,"TINYINT(1) NOT NULL DEFAULT 0 CHECK (pgp_expose_original_subject IN (0,1))",See ALTER,See ALTER,Controls whether the original subject is visible in the outer message. Added by migration; inspect the SQL statement.,database/install.sql
+imap_mailboxes,pgp_encapsulate_original_eml,"TINYINT(1) NOT NULL DEFAULT 1 CHECK (pgp_encapsulate_original_eml IN (0,1))",See ALTER,See ALTER,Controls inclusion of the original message as an EML inside the protected content. Added by migration; inspect the SQL statement.,database/install.sql
+imap_mailboxes,pgp_preserve_original_from,"TINYINT(1) NOT NULL DEFAULT 0 CHECK (pgp_preserve_original_from IN (0,1))",See ALTER,See ALTER,Controls whether the original from header is exposed in the outer message. Added by migration; inspect the SQL statement.,database/install.sql
+imap_mailboxes,pgp_preserve_original_to,"TINYINT(1) NOT NULL DEFAULT 0 CHECK (pgp_preserve_original_to IN (0,1))",See ALTER,See ALTER,Controls whether the original to header is exposed in the outer message. Added by migration; inspect the SQL statement.,database/install.sql
+imap_mailboxes,pgp_preserve_original_cc,"TINYINT(1) NOT NULL DEFAULT 0 CHECK (pgp_preserve_original_cc IN (0,1))",See ALTER,See ALTER,Controls whether the original cc header is exposed in the outer message. Added by migration; inspect the SQL statement.,database/install.sql
+imap_mailboxes,pgp_preserve_original_reply_to,"TINYINT(1) NOT NULL DEFAULT 0 CHECK (pgp_preserve_original_reply_to IN (0,1))",See ALTER,See ALTER,Controls whether the original reply to header is exposed in the outer message. Added by migration; inspect the SQL statement.,database/install.sql
+imap_mailboxes,pgp_preserve_original_date,"TINYINT(1) NOT NULL DEFAULT 0 CHECK (pgp_preserve_original_date IN (0,1))",See ALTER,See ALTER,Controls whether the original date header is exposed in the outer message. Added by migration; inspect the SQL statement.,database/install.sql
+imap_servers,tls_validation_policy,"ENUM('system_ca','system_ca_and_certificate_pin','system_ca_and_public_key_pin','custom_ca') NOT NULL DEFAULT 'system_ca'",See ALTER,See ALTER,Tls validation policy. Verify the field use in the corresponding application and migration source. Added by migration; inspect the SQL statement.,database/install.sql
+imap_servers,minimum_tls_version,"ENUM('1.2','1.3') NOT NULL DEFAULT '1.2'",See ALTER,See ALTER,Minimum tls version. Verify the field use in the corresponding application and migration source. Added by migration; inspect the SQL statement.,database/install.sql
+imap_servers,custom_ca_bundle_path,VARCHAR(512) NULL,See ALTER,See ALTER,Custom ca bundle path. Verify the field use in the corresponding application and migration source. Added by migration; inspect the SQL statement.,database/install.sql
+imap_servers,certificate_warning_days,SMALLINT UNSIGNED NOT NULL DEFAULT 30,See ALTER,See ALTER,Certificate warning days. Verify the field use in the corresponding application and migration source. Added by migration; inspect the SQL statement.,database/install.sql
+imap_servers,last_tls_verified_at,DATETIME NULL,See ALTER,See ALTER,Timestamp for last tls verified. Check source and database session timezone. Added by migration; inspect the SQL statement.,database/install.sql

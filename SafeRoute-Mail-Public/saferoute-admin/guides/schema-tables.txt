@@ -1,0 +1,40 @@
+ROUTING: domains, email_addresses, filters, forwarders, forwarder_import_exceptions, rules, ruleset
+DELIVERY: imap_servers, imap_mailboxes, security_credentials, pgp_public_keys, pgp_subkeys, imap_mailbox_pgp_keys, tls_certificates, imap_server_certificates, imap_tls_approved_pins, imap_delivery_state
+LOGS: forwarder_runtime_log, forwarder_routing_log, forwarder_credential_log, forwarder_pgp_log, forwarder_tls_log, forwarder_imap_log, forwarder_email_delivery_log
+CATALOG: admin_imap_conversion_state, admin_pgp_repositories, admin_pgp_certificates, admin_pgp_key_ids, admin_pgp_observations, admin_pgp_trust_decisions, admin_pgp_conversion_checks
+
+forwarders.id_email_address_from -> email_addresses
+forwarders.forwarder_id_replaced_by -> forwarders
+forwarders.id_ruleset -> ruleset
+forwarders.id_email_address_to -> email_addresses
+rules.filter_id -> filters
+ruleset.filter_id -> filters
+imap_mailboxes.email_address_id -> email_addresses
+imap_mailboxes.imap_server_id -> imap_servers
+pgp_subkeys.pgp_public_key_id -> pgp_public_keys
+imap_mailbox_pgp_keys.imap_mailbox_id -> imap_mailboxes
+imap_mailbox_pgp_keys.pgp_public_key_id -> pgp_public_keys
+imap_server_certificates.imap_server_id -> imap_servers
+imap_server_certificates.certificate_id -> tls_certificates
+imap_tls_approved_pins.imap_server_id -> imap_servers
+imap_delivery_state.imap_mailbox_id -> imap_mailboxes
+forwarder_runtime_log.imap_mailbox_id -> imap_mailboxes
+forwarder_runtime_log.imap_server_id -> imap_servers
+forwarder_routing_log.imap_mailbox_id -> imap_mailboxes
+forwarder_routing_log.imap_server_id -> imap_servers
+forwarder_credential_log.imap_mailbox_id -> imap_mailboxes
+forwarder_credential_log.imap_server_id -> imap_servers
+forwarder_pgp_log.imap_mailbox_id -> imap_mailboxes
+forwarder_pgp_log.imap_server_id -> imap_servers
+forwarder_tls_log.imap_mailbox_id -> imap_mailboxes
+forwarder_tls_log.imap_server_id -> imap_servers
+forwarder_imap_log.imap_mailbox_id -> imap_mailboxes
+forwarder_imap_log.imap_server_id -> imap_servers
+forwarder_email_delivery_log.imap_mailbox_id -> imap_mailboxes
+forwarder_email_delivery_log.imap_server_id -> imap_servers
+admin_imap_conversion_state.imap_mailbox_id -> imap_mailboxes
+admin_pgp_key_ids.certificate_id -> admin_pgp_certificates
+admin_pgp_observations.certificate_id -> admin_pgp_certificates
+admin_pgp_observations.imap_mailbox_id -> imap_mailboxes
+admin_pgp_observations.repository_id -> admin_pgp_repositories
+admin_pgp_conversion_checks.imap_mailbox_id -> imap_mailboxes
