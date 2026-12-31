@@ -1,0 +1,207 @@
+{
+  "welcome": {
+    "file": "SafeRoute-Mail-Admin-Setup.html",
+    "title": "Welcome to SafeRoute Mail",
+    "page": 3
+  },
+  "release-status": {
+    "file": "SafeRoute-Mail-Admin-Setup.html",
+    "title": "Scope and operating modes",
+    "page": 4
+  },
+  "requirements": {
+    "file": "SafeRoute-Mail-Admin-Setup.html",
+    "title": "Hosting and prerequisites",
+    "page": 5
+  },
+  "wizard": {
+    "file": "SafeRoute-Mail-Admin-Setup.html",
+    "title": "Wizard outline and dependency order",
+    "page": 6
+  },
+  "license": {
+    "file": "SafeRoute-Mail-Admin-Setup.html",
+    "title": "License, privacy and signed receipt",
+    "page": 8
+  },
+  "paths": {
+    "file": "SafeRoute-Mail-Admin-Setup.html",
+    "title": "Installation paths and document roots",
+    "page": 9
+  },
+  "security": {
+    "file": "SafeRoute-Mail-Admin-Setup.html",
+    "title": "HTTPS and administrative authentication",
+    "page": 12
+  },
+  "backup": {
+    "file": "SafeRoute-Mail-Admin-Setup.html",
+    "title": "Plan, backup, and safe rollback",
+    "page": 13
+  },
+  "database": {
+    "file": "SafeRoute-Mail-Admin-Setup.html",
+    "title": "Database connection and provisioning",
+    "page": 14
+  },
+  "schema-build": {
+    "file": "SafeRoute-Mail-Admin-Setup.html",
+    "title": "Schema creation and migration progress",
+    "page": 17
+  },
+  "config-file": {
+    "file": "SafeRoute-Mail-Admin-Setup.html",
+    "title": "Private configuration and locally generated secrets",
+    "page": 19
+  },
+  "permissions": {
+    "file": "SafeRoute-Mail-Admin-Setup.html",
+    "title": "File permissions, rename and verification",
+    "page": 21
+  },
+  "dependencies": {
+    "file": "SafeRoute-Mail-Admin-Setup.html",
+    "title": "JavaScript libraries and dependency checks",
+    "page": 24
+  },
+  "validation": {
+    "file": "SafeRoute-Mail-Admin-Setup.html",
+    "title": "End-to-end validation and acceptance",
+    "page": 25
+  },
+  "cpanel": {
+    "file": "SafeRoute-Mail-Admin-Setup.html",
+    "title": "cPanel forwarders, catch-all and filters",
+    "page": 26
+  },
+  "rollback": {
+    "file": "SafeRoute-Mail-Admin-Setup.html",
+    "title": "Activation, maintenance and recovery",
+    "page": 28
+  },
+  "files": {
+    "file": "SafeRoute-Mail-Admin-Setup.html",
+    "title": "Solution file map and deployment inventory",
+    "page": 29
+  },
+  "start": {
+    "file": "SafeRoute-Mail-User-Configuration.html",
+    "title": "Welcome to your administrator console",
+    "page": 3
+  },
+  "dashboard": {
+    "file": "SafeRoute-Mail-User-Configuration.html",
+    "title": "Main console at a glance",
+    "page": 4
+  },
+  "mailbox": {
+    "file": "SafeRoute-Mail-User-Configuration.html",
+    "title": "Destination mailbox and folders",
+    "page": 8
+  },
+  "imap-security": {
+    "file": "SafeRoute-Mail-User-Configuration.html",
+    "title": "IMAP connection: Test & Save",
+    "page": 9
+  },
+  "tls": {
+    "file": "SafeRoute-Mail-User-Configuration.html",
+    "title": "TLS trust, certificates and pinning",
+    "page": 13
+  },
+  "encryption": {
+    "file": "SafeRoute-Mail-User-Configuration.html",
+    "title": "PGP/GnuPG delivery settings",
+    "page": 14
+  },
+  "presentation": {
+    "file": "SafeRoute-Mail-User-Configuration.html",
+    "title": "Visible headers, MIME and attached EML",
+    "page": 15
+  },
+  "routing": {
+    "file": "SafeRoute-Mail-User-Configuration.html",
+    "title": "Routing rules and priority groups",
+    "page": 18
+  },
+  "regex": {
+    "file": "SafeRoute-Mail-User-Configuration.html",
+    "title": "Regex basics and safe examples",
+    "page": 19
+  },
+  "regex-preview": {
+    "file": "SafeRoute-Mail-User-Configuration.html",
+    "title": "Live database regex test and preview",
+    "page": 21
+  },
+  "failover": {
+    "file": "SafeRoute-Mail-User-Configuration.html",
+    "title": "Failover and encryption fallback",
+    "page": 22
+  },
+  "keys": {
+    "file": "SafeRoute-Mail-User-Configuration.html",
+    "title": "Public and private keys",
+    "page": 24
+  },
+  "catalog": {
+    "file": "SafeRoute-Mail-User-Configuration.html",
+    "title": "Public-key catalog and reconciliation",
+    "page": 25
+  },
+  "repositories": {
+    "file": "SafeRoute-Mail-User-Configuration.html",
+    "title": "Public repositories and trust decisions",
+    "page": 29
+  },
+  "inline": {
+    "file": "SafeRoute-Mail-User-Configuration.html",
+    "title": "Inline PGP, MIME and encrypted attachments",
+    "page": 30
+  },
+  "signatures": {
+    "file": "SafeRoute-Mail-User-Configuration.html",
+    "title": "Signature outcomes and key mismatch",
+    "page": 31
+  },
+  "bulk": {
+    "file": "SafeRoute-Mail-User-Configuration.html",
+    "title": "Bulk encryption or decryption",
+    "page": 32
+  },
+  "reprocess": {
+    "file": "SafeRoute-Mail-User-Configuration.html",
+    "title": "Reprocess a folder with current rules",
+    "page": 34
+  },
+  "logs": {
+    "file": "SafeRoute-Mail-User-Configuration.html",
+    "title": "Troubleshooting logs",
+    "page": 35
+  },
+  "troubleshooting": {
+    "file": "SafeRoute-Mail-User-Configuration.html",
+    "title": "Troubleshoot from symptom to evidence",
+    "page": 39
+  },
+  "routine": {
+    "file": "SafeRoute-Mail-User-Configuration.html",
+    "title": "Daily administration and safe change checklist",
+    "page": 40
+  },
+  "quick-add": {
+    "file": "SafeRoute-Mail-User-Configuration.html",
+    "title": "Quick Add: create or find a forwarding address",
+    "page": 41
+  },
+  "quick-status": {
+    "file": "SafeRoute-Mail-User-Configuration.html",
+    "title": "Quick Add: address activity and activation",
+    "page": 43
+  },
+  "quick-import": {
+    "file": "SafeRoute-Mail-User-Configuration.html",
+    "title": "Quick Add: import and export CSV",
+    "page": 45
+  }
+}

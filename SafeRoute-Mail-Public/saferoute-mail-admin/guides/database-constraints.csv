@@ -1,0 +1,79 @@
+table,constraint_or_alter,source
+admin_imap_conversion_state,"INDEX ix_admin_conversion_mailbox (imap_mailbox_id,state)",database/install.sql
+admin_imap_conversion_state,CONSTRAINT fk_admin_conversion_mailbox FOREIGN KEY (imap_mailbox_id) REFERENCES imap_mailboxes(id),database/install.sql
+admin_pgp_certificates,"UNIQUE KEY uq_cert_version(fingerprint,material_sha256)",database/install.sql
+admin_pgp_conversion_checks,"KEY ix_check_token(conversion_token,checked_at)",database/install.sql
+admin_pgp_conversion_checks,"KEY ix_check_sender(imap_mailbox_id,sender_claim,header_date_utc)",database/install.sql
+admin_pgp_conversion_checks,FOREIGN KEY(imap_mailbox_id) REFERENCES imap_mailboxes(id),database/install.sql
+admin_pgp_key_ids,"PRIMARY KEY(certificate_id,key_id,fingerprint)",database/install.sql
+admin_pgp_key_ids,KEY ix_key_id(key_id),database/install.sql
+admin_pgp_key_ids,FOREIGN KEY(certificate_id) REFERENCES admin_pgp_certificates(id) ON DELETE CASCADE,database/install.sql
+admin_pgp_observations,"KEY ix_observation_mailbox(imap_mailbox_id,source_uidvalidity,source_uid)",database/install.sql
+admin_pgp_observations,FOREIGN KEY(certificate_id) REFERENCES admin_pgp_certificates(id),database/install.sql
+admin_pgp_observations,FOREIGN KEY(imap_mailbox_id) REFERENCES imap_mailboxes(id),database/install.sql
+admin_pgp_observations,FOREIGN KEY(repository_id) REFERENCES admin_pgp_repositories(id),database/install.sql
+admin_pgp_trust_decisions,"PRIMARY KEY(fingerprint,sender_claim)",database/install.sql
+domains,ALTER TABLE domains ADD PRIMARY KEY (`id`),database/install.sql
+domains,ALTER TABLE domains MODIFY `id` int(11) NOT NULL AUTO_INCREMENT COMMENT 'PK',database/install.sql
+email_addresses,ALTER TABLE email_addresses ADD PRIMARY KEY (`id`),database/install.sql
+email_addresses,"ALTER TABLE email_addresses ADD UNIQUE KEY `user_portion_domain_id_unique` (`domain_id_at`,`user_portion_hash`)",database/install.sql
+email_addresses,ALTER TABLE email_addresses ADD KEY `domain_id` (`domain_id_at`),database/install.sql
+email_addresses,ALTER TABLE email_addresses ADD KEY `expires_at_index` (`expires_at`),database/install.sql
+email_addresses,ALTER TABLE email_addresses MODIFY `id` int(11) NOT NULL AUTO_INCREMENT COMMENT 'Primary key',database/install.sql
+filters,ALTER TABLE filters ADD PRIMARY KEY (`id`),database/install.sql
+filters,ALTER TABLE filters ADD KEY `sort_order_index` (`sort_order`),database/install.sql
+filters,ALTER TABLE filters MODIFY `id` int(11) NOT NULL AUTO_INCREMENT COMMENT 'Primary key',database/install.sql
+forwarder_import_exceptions,ALTER TABLE forwarder_import_exceptions ADD PRIMARY KEY (`id`),database/install.sql
+forwarder_import_exceptions,ALTER TABLE forwarder_import_exceptions ADD UNIQUE KEY `uq_source_email` (`source_email`),database/install.sql
+forwarder_import_exceptions,ALTER TABLE forwarder_import_exceptions MODIFY `id` int(11) NOT NULL AUTO_INCREMENT,database/install.sql
+forwarder_log,"UNIQUE KEY uq_log_origin(subsystem,legacy_id)",database/install.sql
+forwarder_log,KEY ix_log_time(logged_at),database/install.sql
+forwarder_log,"KEY ix_log_mailbox(imap_mailbox_id,logged_at,id)",database/install.sql
+forwarder_log,"KEY ix_log_operation(operation_uuid,logged_at)",database/install.sql
+forwarder_log,"KEY ix_log_level(log_level,logged_at)",database/install.sql
+forwarder_log,CONSTRAINT fk_log_mail FOREIGN KEY(imap_mailbox_id) REFERENCES imap_mailboxes(id) ON DELETE RESTRICT,database/install.sql
+forwarder_log,CONSTRAINT fk_log_server FOREIGN KEY(imap_server_id) REFERENCES imap_servers(id) ON DELETE RESTRICT,database/install.sql
+forwarder_log,"ALTER TABLE forwarder_log ADD INDEX IF NOT EXISTS ix_bulk_event (bulk_session,logged_at,id)",database/install.sql
+forwarder_log,"ALTER TABLE forwarder_log ADD INDEX IF NOT EXISTS ix_quick_recipient (quick_recipient,logged_at)",database/install.sql
+forwarder_log,"ALTER TABLE forwarder_log ADD INDEX IF NOT EXISTS ix_quick_event_time (event_code,logged_at)",database/install.sql
+forwarders,ALTER TABLE forwarders ADD PRIMARY KEY (`id`),database/install.sql
+forwarders,"ALTER TABLE forwarders ADD UNIQUE KEY `from_to_expires_unique` (`expires_at`,`id_email_address_from`,`id_email_address_to`)",database/install.sql
+forwarders,ALTER TABLE forwarders ADD KEY `id_email_address_from_index` (`id_email_address_from`),database/install.sql
+forwarders,ALTER TABLE forwarders ADD KEY `id_email_address_to_index` (`id_email_address_to`),database/install.sql
+forwarders,ALTER TABLE forwarders ADD KEY `id_ruleset_index` (`id_ruleset`),database/install.sql
+forwarders,ALTER TABLE forwarders ADD KEY `forwarder_id_replaced_by_index` (`forwarder_id_replaced_by`),database/install.sql
+forwarders,ALTER TABLE forwarders ADD KEY `expires_at_index` (`expires_at`),database/install.sql
+forwarders,ALTER TABLE forwarders MODIFY `id` int(11) NOT NULL AUTO_INCREMENT COMMENT 'Primary key',database/install.sql
+forwarders,ALTER TABLE forwarders ADD CONSTRAINT `fk_forwarders_from_address` FOREIGN KEY (`id_email_address_from`) REFERENCES `email_addresses` (`id`),database/install.sql
+forwarders,ALTER TABLE forwarders ADD CONSTRAINT `fk_forwarders_replaced_by` FOREIGN KEY (`forwarder_id_replaced_by`) REFERENCES `forwarders` (`id`),database/install.sql
+forwarders,ALTER TABLE forwarders ADD CONSTRAINT `fk_forwarders_ruleset` FOREIGN KEY (`id_ruleset`) REFERENCES `ruleset` (`id`),database/install.sql
+forwarders,ALTER TABLE forwarders ADD CONSTRAINT `fk_forwarders_to_address` FOREIGN KEY (`id_email_address_to`) REFERENCES `email_addresses` (`id`),database/install.sql
+imap_delivery_state,"KEY ix_sf_state(state,updated_at)",database/install.sql
+imap_delivery_state,CONSTRAINT fk_sf_state_mail FOREIGN KEY(imap_mailbox_id) REFERENCES imap_mailboxes(id) ON DELETE RESTRICT,database/install.sql
+imap_delivery_state,"ALTER TABLE imap_delivery_state ADD INDEX IF NOT EXISTS ix_reprocess_source (reprocess_physical,uidvalidity,message_uid)",database/install.sql
+imap_delivery_state,"ALTER TABLE imap_delivery_state ADD INDEX IF NOT EXISTS ix_reprocess_lineage (reprocess_lineage,state,reprocess_physical)",database/install.sql
+imap_mailbox_pgp_keys,"UNIQUE KEY uq_sf_mail_key(imap_mailbox_id,pgp_public_key_id)",database/install.sql
+imap_mailbox_pgp_keys,CONSTRAINT fk_sf_mail_key_mail FOREIGN KEY(imap_mailbox_id) REFERENCES imap_mailboxes(id) ON DELETE RESTRICT,database/install.sql
+imap_mailbox_pgp_keys,CONSTRAINT fk_sf_mail_key_pub FOREIGN KEY(pgp_public_key_id) REFERENCES pgp_public_keys(id) ON DELETE RESTRICT,database/install.sql
+imap_mailboxes,UNIQUE KEY uq_imap_address (email_address_id),database/install.sql
+imap_mailboxes,CONSTRAINT fk_imap_mail_email FOREIGN KEY(email_address_id) REFERENCES email_addresses(id) ON DELETE RESTRICT,database/install.sql
+imap_mailboxes,CONSTRAINT fk_imap_mail_server FOREIGN KEY(imap_server_id) REFERENCES imap_servers(id) ON DELETE RESTRICT,database/install.sql
+imap_server_certificates,"UNIQUE KEY uq_sf_chain(imap_server_id,chain_fingerprint_sha256,chain_position)",database/install.sql
+imap_server_certificates,CONSTRAINT fk_sf_chain_server FOREIGN KEY(imap_server_id) REFERENCES imap_servers(id) ON DELETE RESTRICT,database/install.sql
+imap_server_certificates,CONSTRAINT fk_sf_chain_cert FOREIGN KEY(certificate_id) REFERENCES tls_certificates(id) ON DELETE RESTRICT,database/install.sql
+imap_servers,"UNIQUE KEY uq_imap_server (hostname,port,encryption_type)",database/install.sql
+imap_tls_approved_pins,"UNIQUE KEY uq_sf_pin(imap_server_id,pin_type,fingerprint_sha256)",database/install.sql
+imap_tls_approved_pins,CONSTRAINT fk_sf_pin_server FOREIGN KEY(imap_server_id) REFERENCES imap_servers(id) ON DELETE RESTRICT,database/install.sql
+pgp_public_keys,KEY ix_pgp_expiry(key_expires_at),database/install.sql
+pgp_subkeys,CONSTRAINT fk_sf_pgp_sub_parent FOREIGN KEY(pgp_public_key_id) REFERENCES pgp_public_keys(id) ON DELETE RESTRICT,database/install.sql
+quick_extension_formats,CHECK (digits_per_group BETWEEN 1 AND 9),database/install.sql
+rules,ALTER TABLE rules ADD PRIMARY KEY (`id`),database/install.sql
+rules,ALTER TABLE rules ADD KEY `filter_id_index` (`filter_id`),database/install.sql
+rules,ALTER TABLE rules MODIFY `id` int(11) NOT NULL AUTO_INCREMENT COMMENT 'Primary key',database/install.sql
+rules,ALTER TABLE rules ADD CONSTRAINT `fk_rules_filter` FOREIGN KEY (`filter_id`) REFERENCES `filters` (`id`),database/install.sql
+ruleset,ALTER TABLE ruleset ADD PRIMARY KEY (`id`),database/install.sql
+ruleset,ALTER TABLE ruleset ADD KEY `filter_id_index` (`filter_id`),database/install.sql
+ruleset,ALTER TABLE ruleset ADD KEY `filter_order_index` (`filter_order`),database/install.sql
+ruleset,ALTER TABLE ruleset MODIFY `id` int(11) NOT NULL AUTO_INCREMENT COMMENT 'Primary key',database/install.sql
+ruleset,ALTER TABLE ruleset ADD CONSTRAINT `fk_ruleset_filter` FOREIGN KEY (`filter_id`) REFERENCES `filters` (`id`),database/install.sql
+tls_certificates,KEY ix_sf_tls_expiry(valid_until),database/install.sql
