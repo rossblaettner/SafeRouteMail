@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Secure Forwarder | Conversion &amp; SQL draft lab</title>
+    <style>
+      :root {
+        font-family: system-ui, sans-serif;
+        color: #182a40;
+        background: #f2f5f8;
+        font-size: 14px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      header {
+        background: #17304d;
+        color: white;
+        padding: 18px 4vw;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      header a {
+        color: white;
+      }
+      h1 {
+        font-size: 22px;
+        margin: 0;
+      }
+      main {
+        max-width: 1280px;
+        margin: auto;
+        padding: 20px;
+      }
+      section {
+        background: white;
+        border: 1px solid #d5dce5;
+        border-radius: 10px;
+        padding: 18px;
+        margin-bottom: 16px;
+      }
+      h2 {
+        margin: 0 0 12px;
+        font-size: 18px;
+      }
+      h3 {
+        font-size: 15px;
+        margin: 12px 0;
+      }
+      label {
+        display: block;
+        color: #354a60;
+        font-weight: 600;
+        margin: 6px 0;
+      }
+      input,
+      select,
+      textarea,
+      button {
+        font: inherit;
+        padding: 8px;
+        border-radius: 5px;
+        border: 1px solid #aab9c9;
+        background: white;
+        color: inherit;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        min-width: 0;
+      }
+      button {
+        width: auto;
+        cursor: pointer;
+      }
+      button.primary {
+        background: #245e9e;
+        color: #fff;
+        border-color: #245e9e;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      textarea {
+        resize: vertical;
+      }
+      small,
+      .muted {
+        color: #617187;
+      }
+      p {
+        line-height: 1.5;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .note {
+        border-left: 4px solid #b37c23;
+        background: #fff7e8;
+        padding: 12px;
+      }
+      .status {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background: #f0f4f8;
+        padding: 10px;
+        border-radius: 5px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        margin: 10px 0;
+      }
+      .stat {
+        padding: 10px;
+        border: 1px solid #d5dce5;
+        border-radius: 5px;
+      }
+      .stat b {
+        display: block;
+        font-size: 24px;
+      }
+      progress {
+        width: 100%;
+        height: 20px;
+      }
+      .segments {
+        height: 22px;
+        display: flex;
+        overflow: hidden;
+        border-radius: 5px;
+        background: #e5eaf0;
+      }
+      .segments span {
+        height: 100%;
+        min-width: 0;
+      }
+      .info {
+        font-size: 12px;
+        display: inline-block;
+        border: 1px solid #778da7;
+        border-radius: 50%;
+        width: 17px;
+        height: 17px;
+        text-align: center;
+        line-height: 15px;
+        cursor: help;
+        margin-left: 4px;
+      }
+      .stat[data-kind='invalid'] {
+        border-color: #c13862;
+      }
+      .stat[data-kind='key'] {
+        border-color: #9465bb;
+      }
+      .stat[data-kind='signer'] {
+        border-color: #bd841a;
+      }
+      .stat[data-kind='unknown'] {
+        border-color: #877154;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+        font-size: 13px;
+      }
+      th,
+      td {
+        padding: 7px;
+        border-bottom: 1px solid #dce3eb;
+        text-align: left;
+        vertical-align: top;
+      }
+      th {
+        background: #f3f6fa;
+      }
+      td input,
+      td select {
+        padding: 6px;
+      }
+      .scroll {
+        overflow: auto;
+        max-height: 420px;
+      }
+      .danger {
+        color: #a62b37;
+      }
+      .ok {
+        color: #167447;
+      }
+      #privateKey {
+        -webkit-text-security: disc;
+        font-family: monospace;
+      }
+      dialog {
+        border: 1px solid #ccd5df;
+        border-radius: 10px;
+        padding: 18px;
+        max-width: 540px;
+        width: 95%;
+      }
+      dialog::backdrop {
+        background: #152b47aa;
+      }
+      #routeRows input[type='number'] {
+        min-width: 95px;
+      }
+      #routeRows input[data-field='regex'] {
+        min-width: 230px;
+      }
+      #routeRows select {
+        min-width: 165px;
+      }
+      @media (max-width: 700px) {
+        .grid,
+        .stats {
+          grid-template-columns: 1fr 1fr;
+        }
+        header {
+          align-items: flex-start;
+          gap: 12px;
+        }
+        main {
+          padding: 12px;
+        }
+      }
+      #mailPreview {
+        overflow-wrap: anywhere;
+        max-height: 22rem;
+        overflow: auto;
+      }
+      #mailPreview pre {
+        white-space: pre-wrap;
+      }
+      button[aria-pressed='true'] {
+        background: #176e6b;
+        color: white;
+        border-color: #176e6b;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      #reprocessDialog {
+        max-height: 90vh;
+        overflow: auto;
+      }
+      #reprocessDialog .row:last-child {
+        position: sticky;
+        bottom: 0;
+        background: white;
+        padding: 10px 0;
+      }
+      #reprocessClose {
+        margin-left: auto;
+      }
+      #reprocessResults td {
+        overflow-wrap: anywhere;
+      }
+      #recentRoutes caption {
+        text-align: left;
+        font-weight: 650;
+        padding: 8px 0;
+      }
+      #reprocessStats {
+        grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      }
+      #routeSummary {
+        background: #f0f6fa;
+        margin: 12px 0;
+        padding: 12px;
+      }
+    </style>
+    <link rel="stylesheet" href="../../manuals/context-help.css" />
+    <script src="../../manuals/context-help.js" data-page="tools" defer></script>
+  </head>
+  <body>
+    <nav style="padding: 12px">
+      <a href="tools.cgi?action=catalog">Public-key catalog &amp; unresolved signatures</a>
+    </nav>
+    <header>
+      <div>
+        <h1>SafeRoute Mail</h1>
+        <small style="color: #c6d9ed">Authenticated live conversion &amp; SQL draft lab</small>
+      </div>
+      <a href="admin.cgi">Back to administration</a>
+    </header>
+    <main>
+      <section>
+        <h2>Administrative authorization</h2>
+        <p>
+          HTTPS and Directory Privacy required. Enter the existing <code>ADMIN_POST_TOKEN</code>. It is
+          held in this page's memory and sent only in same-origin POST requests. Do not enter it into a
+          demo page.
+        </p>
+        <div class="grid">
+          <div>
+            <label for="auth">Administrative token</label
+            ><input
+              id="auth"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="64-character authorization token"
+            />
+          </div>
+          <div>
+            <label for="mailbox">Destination mailbox</label
+            ><select id="mailbox">
+              <option>Loading configuration…</option>
+            </select>
+          </div>
+        </div>
+        <p id="globalStatus" class="status">Loading configured mailboxes…</p>
+      </section>
+      <section>
+        <details>
+          <summary>Inspect a message on this device</summary>
+          <p>
+            Choose an EML file up to 10 MiB. The preview hides remote content and lists attachments.
+            Encrypted content stays encrypted. Preview does not verify signatures.
+          </p>
+          <div class="row">
+            <input
+              type="file"
+              accept=".eml,message/rfc822"
+              aria-label="Local EML"
+              id="mailFile"
+              data-help="bulk"
+            /><button id="mailTest">Run local sample</button
+            ><button id="mailClear">Clear preview</button>
+          </div>
+          <p role="status" id="mailResult">
+            Waiting for local libraries. If this persists, check installer step 4.
+          </p>
+          <div id="mailPreview"></div>
+        </details>
+      </section>
+      <section id="conversion">
+        <h2>Bulk message operations</h2>
+        <p class="note">
+          Encryption and decryption retain originals. Decryption creates plaintext copies on the mail
+          server, not end-to-end encrypted copies. Encryption creates encrypted copies using the
+          mailbox's saved public keys and presentation flags. Do not use a destination folder that is
+          another active routing destination unless you explicitly intend to store copies there.
+        </p>
+        <div class="row">
+          <button id="folders">Discover IMAP folders</button
+          ><span id="folderStatus" class="muted"></span>
+        </div>
+        <div class="grid">
+          <div>
+            <label for="source">Source folder</label
+            ><select id="source"></select>
+          </div>
+          <div>
+            <label>Operation</label>
+            <div class="row">
+              <input type="hidden" id="mode" value="decrypt" /><button
+                id="encryptChoice"
+                aria-pressed="false"
+              >
+                Encrypt</button
+              ><button id="decryptChoice" aria-pressed="true">Decrypt</button
+              ><button id="reprocess" disabled>Reprocess…</button>
+            </div>
+            <small>Reprocess uses the whole folder. Conversions use the scanned range.</small>
+          </div>
+          <div>
+            <label for="destination">Copy destination folder</label
+            ><input
+              id="destination"
+              list="folderList"
+              value="INBOX.Converted"
+              spellcheck="false"
+            /><datalist id="folderList"></datalist
+            ><small>Exact server-side folder name. Created automatically if missing.</small>
+          </div>
+          <div>
+            <label for="snapshot">Folder snapshot</label
+            ><button id="snapshot">Read UIDVALIDITY &amp; UIDNEXT</button>
+            <div id="snapStatus" class="muted">No snapshot</div>
+          </div>
+          <div><label for="low">First UID</label><input id="low" type="number" min="1" value="1" /></div>
+          <div>
+            <label for="high">Last UID (maximum 500 UID values)</label
+            ><input id="high" type="number" min="1" value="500" />
+          </div>
+        </div>
+        <div id="keyArea">
+          <h3>Private key — browser memory only</h3>
+          <p id="libraryStatus" class="status">Loading local OpenPGP.js…</p>
+          <div class="grid">
+            <div>
+              <label for="privFile">Load private key (ASCII armored or binary)</label
+              ><input id="privFile" type="file" accept=".asc,.pgp,.gpg,.key" /><label for="privateKey"
+                >Armored key contents</label
+              ><textarea
+                id="privateKey"
+                rows="5"
+                spellcheck="false"
+                autocomplete="off"
+                placeholder="-----BEGIN PGP PRIVATE KEY BLOCK-----"
+              ></textarea>
+              <div class="row">
+                <button id="reveal">Reveal / Hide</button
+                ><button id="unlock" class="primary">Validate / Unlock</button
+                ><button id="clearKey">Clear private key</button>
+              </div>
+            </div>
+            <div>
+              <label for="derivedPublic">Derived public portion (read-only)</label
+              ><textarea id="derivedPublic" rows="7" readonly spellcheck="false"></textarea>
+              <p id="keyStatus" class="status">No private key unlocked.</p>
+              <small
+                >Neither private key nor passphrase is uploaded. Public-key display is local only;
+                approved key import remains in the existing admin workflow.</small
+              >
+            </div>
+          </div>
+          <h3>Sender public keys — signature verification</h3>
+          <p class="note">
+            Known invalid signatures block plaintext storage. Missing signer keys may be handled
+            opportunistically only after a complete accessible-folder scan and explicit authorization. A
+            mathematical signature check is separate from sender trust.
+          </p>
+          <div class="grid">
+            <div>
+              <label for="signerFile">Load public verification keys</label
+              ><input id="signerFile" type="file" accept=".asc,.pgp,.gpg,.key" multiple /><label
+                for="signerKeys"
+                >Paste armored public keys</label
+              ><textarea id="signerKeys" rows="5" spellcheck="false" autocomplete="off"></textarea>
+            </div>
+            <div>
+              <div class="row">
+                <button id="loadSigners">Validate public keys</button
+                ><button id="clearSigners">Clear verification keys</button>
+              </div>
+              <p id="signerStatus" class="status">
+                No sender public keys loaded. Signed content without a verification key is blocked.
+              </p>
+              <small
+                >Manually loaded keys stay in this browser. Discovered public certificates and explicitly
+                retrieved repository keys are retained server-side.</small
+              >
+            </div>
+          </div>
+        </div>
+        <h3>Account-wide public-key discovery</h3>
+        <p class="note">
+          Search every accessible IMAP folder, including sent mail and archives, without changing message
+          flags. Encrypted content is searchable only when successfully decrypted. A completed scan is a
+          bounded snapshot, not proof that no key exists.
+        </p>
+        <div class="row">
+          <button id="scanAccount" class="primary">Scan account for public keys</button>
+        </div>
+        <p id="discoveryStatus" class="status">Account scan not completed.</p>
+        <label class="row"
+          ><input type="checkbox" id="opportunistic" style="width: auto" /> Allow plaintext copies with
+          missing signer keys after complete account scan (unverified)</label
+        >
+        <h3>Public-key repository lookup and trust</h3>
+        <label class="row"
+          ><input type="checkbox" id="autoLookup" style="width: auto" /> Automatically look up missing
+          long signing key IDs at enabled repositories (discloses key IDs, not email addresses; review
+          returned keys before use)</label
+        >
+        <div class="grid">
+          <div>
+            <label>Repository</label
+            ><select id="repository"></select
+            ><label>Lookup method</label
+            ><select id="lookupKind">
+              <option value="keyid">Long key ID</option>
+              <option value="fingerprint">Fingerprint</option>
+              <option value="email">Email address</option>
+            </select>
+          </div>
+          <div>
+            <label>Lookup value</label
+            ><input id="lookupValue" placeholder="16-digit signing key ID" /><label
+              >Claimed sender address (not authenticated)</label
+            ><input id="lookupSender" placeholder="sender@example.com" />
+          </div>
+        </div>
+        <div class="row">
+          <button id="loadRepositories">Load repositories</button
+          ><button id="lookupKey">Retrieve public key</button
+          ><button id="loadHistory">Load unresolved checks for current folder</button>
+        </div>
+        <p id="repositoryStatus" class="status">
+          Lookup is explicitly authorized; never sends private keys or message bodies.
+        </p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Fingerprint / UIDs</th>
+                <th>Dates / validity</th>
+                <th>Source evidence / trust</th>
+                <th>Decision</th>
+              </tr>
+            </thead>
+            <tbody id="candidateRows"></tbody>
+          </table>
+        </div>
+        <h3>Source inventory for selected UID range</h3>
+        <div class="row">
+          <button id="scan" class="primary">Scan selected range</button
+          ><span id="scanStatus" class="muted">Read-only; no message flags changed.</span>
+        </div>
+        <div class="stats" id="inventoryStats"></div>
+        <h3>Bulk session logs</h3>
+        <div class="row">
+          <button id="loadBulk">Load session history</button
+          ><button id="olderBulk" hidden>Older sessions</button
+          ><select id="bulkHistory" aria-label="Bulk session in UTC" style="max-width: 100%"></select
+          ><a href="#" id="bulkDownload" hidden>Download Log (.csv)</a>
+        </div>
+        <p id="bulkExportStatus" role="status"></p>
+        <h3>Selected messages</h3>
+        <button id="start" class="primary" disabled>Start conversion / verification</button>
+        <div class="row">
+          <button id="retryBlocked" disabled>Retry blocked conversions</button
+          ><small
+            >Reload appropriate private / sender public keys first. Only unresolved UIDs from the current
+            source snapshot are retried, including previously copied but unverified messages. No
+            duplicate copies are created.</small
+          >
+        </div>
+        <h3>Key recovery and signature troubleshooting</h3>
+        <small
+          >Recipient key IDs identify encryption subkeys, not necessarily primary fingerprints. Dates use
+          unverified outer Date headers (UTC); hidden recipients cannot be identified from the
+          packet.</small
+        >
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Outcome</th>
+                <th>Claimed sender / packet key IDs</th>
+                <th>Count</th>
+                <th>Message dates (UTC)</th>
+                <th>Source UIDs</th>
+              </tr>
+            </thead>
+            <tbody id="keyGroups"></tbody>
+          </table>
+        </div>
+        <p id="jobStatus" class="status">Scan the source range first.</p>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Source UID</th>
+                <th>Outcome</th>
+                <th>Details / destination UID</th>
+              </tr>
+            </thead>
+            <tbody id="outcomes"></tbody>
+          </table>
+        </div>
+      </section>
+      <section>
+        <h2>MariaDB draft regex preview</h2>
+        <p>
+          Draft rules are editable here but are not persisted. Every preview sends the entire draft to
+          MariaDB using bound SQL parameters. Lower numerical priorities execute first; equal priorities
+          form one batch. Preview shows direct matches, not actual delivery or recursive alias-chain
+          resolution.
+        </p>
+        <div class="row">
+          <button id="addRule">+ Add draft rule</button
+          ><button id="resetRules">Reload saved rules</button>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Priority</th>
+                <th>Regex</th>
+                <th>Comparison</th>
+                <th>Destination address</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="routeRows"></tbody>
+          </table>
+        </div>
+        <div class="grid">
+          <div>
+            <label for="recipient">Envelope recipient to test</label
+            ><input id="recipient" value="someone@imetross.com" spellcheck="false" />
+          </div>
+          <div>
+            <label>Domain examples</label><button id="examples">Load database examples</button>
+            <div id="exampleList" class="row"></div>
+          </div>
+        </div>
+        <div class="row" style="margin-top: 12px">
+          <button id="preview" class="primary">Run SQL preview</button
+          ><label style="display: flex; align-items: center; gap: 5px"
+            ><input id="auto" type="checkbox" checked style="width: auto" /> Recheck as I edit</label
+          >
+        </div>
+        <p id="previewStatus" class="status">Enter admin authorization, then test a recipient.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Delivery batch</th>
+              <th>Priority</th>
+              <th>Destination</th>
+              <th>Configured folder</th>
+            </tr>
+          </thead>
+          <tbody id="matches"></tbody>
+        </table>
+      </section>
+      <button id="mailReport" data-help="bulk" disabled>Download conversion summary (.eml)</button>
+    </main>
+    <dialog id="reprocessDialog" aria-labelledby="reprocessTitle" style="max-width: 850px">
+      <h2 id="reprocessTitle">Reprocess folder through saved rules</h2>
+      <p id="reprocessScope" class="status"></p>
+      <div id="routeOptions">
+        <p>
+          <a href="../../manuals/reprocess.html" target="_blank" rel="noopener">ⓘ Reprocessing help</a>
+        </p>
+        <p>
+          Rules, regular expressions and groups are read from MariaDB afresh for each message. Select a
+          disposition below. Accepted copies are never rolled back. A message already present at a
+          selected destination counts as satisfied, not a new delivery.
+        </p>
+        <fieldset style="border: 1px solid #d5dce5; border-radius: 6px; padding: 12px">
+          <legend><b>After evaluating current rules</b></legend>
+          <label for="reprocessDisposition">Reprocessing mode</label
+          ><select id="reprocessDisposition">
+            <option value="preview" selected>Preview routing changes only</option>
+            <option value="copy">Retain originals — deliver copies</option>
+            <option value="move">Move successfully rerouted messages</option>
+          </select>
+          <p id="reprocessModeHint" class="muted">
+            Preview shows ordered proposed destinations without APPEND or removal. It cannot guarantee
+            delivery success.
+          </p>
+        </fieldset>
+        <div id="legacyArea">
+          <label for="legacyRecipient">Legacy envelope recipient (optional)</label
+          ><input
+            id="legacyRecipient"
+            type="email"
+            placeholder="recipient@example.invalid"
+            autocomplete="off"
+            spellcheck="false"
+          /><small
+            >Leave blank to skip messages without verified routing provenance. If every untracked message
+            really belongs to a single recipient, specify it here. Untracked messages are routed exactly
+            as stored, including any existing encryption; this may produce nested encryption.</small
+          ><label class="row"
+            ><input type="checkbox" id="legacyConfirm" style="width: auto" /> I confirm the legacy
+            address applies to every untracked message in this folder.</label
+          >
+        </div>
+        <p class="note">
+          For Copy or Move, tracked encrypted messages require their original EML and an unlocked
+          matching private key before routing. Load the key in the Decrypt operation before starting.
+          Native encrypted MIME without original EML, missing recipients, and failed recovery are
+          blocked, not guessed. Pause and Stop take effect between messages.
+        </p>
+      </div>
+      <progress
+        id="reprocessProgress"
+        max="100"
+        value="0"
+        aria-label="Folder reprocessing progress"
+      ></progress>
+      <div class="segments" id="reprocessSegments" role="img" aria-label="Reprocessing outcomes"></div>
+      <div class="stats" id="reprocessStats"></div>
+      <p id="reprocessStatus" class="status" role="status" aria-live="polite">
+        Ready to capture the full folder.
+      </p>
+      <div id="recentRoutes" class="scroll" hidden>
+        <table>
+          <caption>
+            Latest five results
+          </caption>
+          <thead>
+            <tr>
+              <th>Source UID</th>
+              <th>Outcome / priority</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody id="reprocessResults"></tbody>
+        </table>
+      </div>
+      <section id="routeSummary" hidden>
+        <h3>Session summary</h3>
+        <p id="routeTotals"></p>
+        <a href="#" id="routeDownload" hidden>Download Log (.csv)</a
+        ><span role="status" id="routeExportStatus"></span>
+      </section>
+      <div class="row" style="margin-top: 14px">
+        <button id="reprocessStart" class="primary">Start reprocessing</button
+        ><button id="reprocessPause" disabled>Pause</button
+        ><button id="reprocessResume" disabled>Resume</button
+        ><button id="reprocessStop" disabled>Stop</button><button id="reprocessClose">Close</button>
+      </div>
+    </dialog>
+    <dialog id="passDialog">
+      <h2>Unlock OpenPGP private key</h2>
+      <p>
+        Passphrase is verified locally. If the key is unprotected, leave the field blank and explicitly
+        confirm that below.
+      </p>
+      <label for="passphrase">Private-key passphrase</label
+      ><input id="passphrase" type="password" autocomplete="off" /><label class="row"
+        ><input id="unprotected" type="checkbox" style="width: auto" /> Accept an unprotected private key
+        if detected</label
+      >
+      <p id="passStatus" class="status"></p>
+      <div class="row">
+        <button id="confirmUnlock" class="primary">Validate &amp; Unlock</button
+        ><button id="cancelUnlock">Cancel</button>
+      </div>
+    </dialog>
+    <script src="tools.cgi?action=mimetext"></script>
+    <script type="module" src="tools.cgi?action=script"></script>
+  </body>
+</html>
