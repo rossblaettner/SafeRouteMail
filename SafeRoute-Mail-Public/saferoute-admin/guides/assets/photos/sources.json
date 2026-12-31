@@ -1,0 +1,1468 @@
+{
+  "cables": {
+    "title": "EthernetSwitch.jpg",
+    "credit": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:EthernetSwitch.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/EthernetSwitch.jpg",
+    "width": 4608,
+    "height": 3072,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Ethernet switch & colorful ethernet cables.",
+    "file": "cables.jpg",
+    "alt": "Colorful Ethernet cables connected to a network switch",
+    "crop_pixels": [
+      1440,
+      576
+    ],
+    "crop_box": null,
+    "modification": "Cropped and downsampled without upsampling; adapted image retains original license.",
+    "print_size_pt": [
+      326.4,
+      130.56
+    ]
+  },
+  "code": {
+    "title": "Programming.jpg",
+    "credit": "Lorenzo Cafaro",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Programming.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Programming.jpg",
+    "width": 960,
+    "height": 640,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Sample of computer code on a screen",
+    "file": "code.jpg",
+    "alt": "Close-up of programming code",
+    "crop_pixels": [
+      960,
+      384
+    ],
+    "crop_box": [
+      0,
+      128,
+      960,
+      512
+    ],
+    "modification": "Cropped to a landscape strip; resized down where appropriate. No upsampling."
+  },
+  "desk": {
+    "title": "Laptop and coffee on a desk.jpg",
+    "credit": "Lauren Mancke",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Laptop_and_coffee_on_a_desk.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Laptop_and_coffee_on_a_desk.jpg",
+    "width": 4000,
+    "height": 2660,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Turned off MacBook Pro beside white ceramic mug filled with coffee.",
+    "file": "desk.jpg",
+    "alt": "Laptop and coffee on a desk",
+    "crop_pixels": [
+      1440,
+      576
+    ],
+    "crop_box": null,
+    "modification": "Cropped and downsampled without upsampling; adapted image retains original license.",
+    "print_size_pt": [
+      326.4,
+      130.56
+    ]
+  },
+  "developer": {
+    "title": "Developer working on an iMac (Unsplash).jpg",
+    "credit": "Lee Campbell leecampbell",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Developer_working_on_an_iMac_(Unsplash).jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Developer_working_on_an_iMac_%28Unsplash%29.jpg",
+    "width": 6016,
+    "height": 4016,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Greenville, United States",
+    "file": "developer.jpg",
+    "alt": "Developer working at a desktop computer",
+    "crop_pixels": [
+      1440,
+      576
+    ],
+    "crop_box": null,
+    "modification": "Cropped and downsampled without upsampling; adapted image retains original license.",
+    "print_size_pt": [
+      326.4,
+      130.56
+    ]
+  },
+  "drive": {
+    "title": "HDD Internal.jpg",
+    "credit": "Tookapic",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:HDD_Internal.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/HDD_Internal.jpg",
+    "width": 6016,
+    "height": 4000,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Black and Silver Hard Disk Drive",
+    "file": "drive.jpg",
+    "alt": "An opened hard disk drive",
+    "crop_pixels": [
+      1360,
+      544
+    ],
+    "crop_box": [
+      0,
+      757,
+      6016,
+      3163
+    ],
+    "modification": "Cropped from licensed original for print; never upsampled.",
+    "print_size_pt": [
+      326.4,
+      130.56
+    ]
+  },
+  "files": {
+    "title": "Filing Cabinets.jpg",
+    "credit": "MarkBuckawicki",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Filing_Cabinets.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Filing_Cabinets.jpg",
+    "width": 1024,
+    "height": 768,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "The drawer facings of office filing cabinets",
+    "file": "files.jpg",
+    "alt": "Office filing cabinets",
+    "crop_pixels": [
+      1024,
+      409
+    ],
+    "crop_box": null,
+    "modification": "Cropped and downsampled without upsampling; adapted image retains original license.",
+    "print_size_pt": [
+      326.4,
+      130.369
+    ]
+  },
+  "folders": {
+    "title": "A4 - A5 - A6 folders - C2.jpg",
+    "credit": "Fructibus",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:A4_-_A5_-_A6_folders_-_C2.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/6/65/A4_-_A5_-_A6_folders_-_C2.jpg",
+    "width": 3456,
+    "height": 4071,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "A4 - A5 - A6 folders",
+    "file": "folders.jpg",
+    "alt": "Brightly colored paper folders",
+    "crop_pixels": [
+      1360,
+      544
+    ],
+    "crop_box": [
+      0,
+      1304,
+      3456,
+      2686
+    ],
+    "modification": "Cropped from licensed original for print; never upsampled.",
+    "print_size_pt": [
+      326.4,
+      130.56
+    ]
+  },
+  "keys": {
+    "title": "Keys with pink background.JPG",
+    "credit": "Eviatar Bach",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Keys_with_pink_background.JPG",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Keys_with_pink_background.JPG",
+    "width": 4288,
+    "height": 2848,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Several keys on a keyring",
+    "file": "keys.jpg",
+    "alt": "Metal keys on a pink background",
+    "crop_pixels": [
+      1360,
+      544
+    ],
+    "crop_box": [
+      0,
+      595,
+      4288,
+      2310
+    ],
+    "modification": "Cropped from licensed original for print; never upsampled.",
+    "print_size_pt": [
+      326.4,
+      130.56
+    ]
+  },
+  "lockbox": {
+    "title": "Key in lockbox.jpg",
+    "credit": "Brainy J",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Key_in_lockbox.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Key_in_lockbox.jpg",
+    "width": 3120,
+    "height": 4160,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "A key hanging inside a lockbox.",
+    "file": "lockbox.jpg",
+    "alt": "A key inside a lockbox",
+    "crop_pixels": [
+      1080,
+      432
+    ],
+    "crop_box": [
+      0,
+      957,
+      3120,
+      2205
+    ],
+    "modification": "Cropped to a landscape strip; resized down where appropriate. No upsampling.",
+    "print_size_pt": [
+      326.4,
+      130.56
+    ]
+  },
+  "mail2": {
+    "title": "CanadaPostMailbox11.jpg",
+    "credit": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:CanadaPostMailbox11.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/CanadaPostMailbox11.jpg",
+    "width": 3264,
+    "height": 4928,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Canada Post mailbox.",
+    "file": "mail2.jpg",
+    "alt": "Red Canada Post mailbox",
+    "crop_pixels": [
+      1080,
+      432
+    ],
+    "crop_box": [
+      0,
+      1417,
+      3264,
+      2723
+    ],
+    "modification": "Cropped to a landscape strip; resized down where appropriate. No upsampling."
+  },
+  "mailboxes": {
+    "title": "CanadaPostCommunityMailboxes8.jpg",
+    "credit": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:CanadaPostCommunityMailboxes8.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/1/1c/CanadaPostCommunityMailboxes8.jpg",
+    "width": 3264,
+    "height": 4928,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Canada Post Community Mail Boxes",
+    "file": "mailboxes.jpg",
+    "alt": "Rows of community mailboxes",
+    "crop_pixels": [
+      1440,
+      576
+    ],
+    "crop_box": null,
+    "modification": "Cropped and downsampled without upsampling; adapted image retains original license.",
+    "print_size_pt": [
+      326.4,
+      130.56
+    ]
+  },
+  "network": {
+    "title": "Rear of rack at NERSC data center - closeup.jpg",
+    "credit": "Derrick Coetzee from Berkeley, CA, USA",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Rear_of_rack_at_NERSC_data_center_-_closeup.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Rear_of_rack_at_NERSC_data_center_-_closeup.jpg",
+    "width": 2860,
+    "height": 4304,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Showing blue LED screens giving MAC address and serial number. White cables are Ethernet cables. Each server features commodity PC outlets including a serial port, VGA port, PS/2 ports, and USB ports. CC0 waiver: To the extent possible under law, I waive all copyright and related or neighboring rights to this work.",
+    "file": "network.jpg",
+    "alt": "Server connections in a data center",
+    "crop_pixels": [
+      1080,
+      432
+    ],
+    "crop_box": [
+      0,
+      1236,
+      2860,
+      2380
+    ],
+    "modification": "Cropped to a landscape strip; resized down where appropriate. No upsampling.",
+    "print_size_pt": [
+      326.4,
+      130.56
+    ]
+  },
+  "privacy": {
+    "title": "Partially closing laptop for privacy.jpg",
+    "credit": "MarkJFernandes",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Partially_closing_laptop_for_privacy.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Partially_closing_laptop_for_privacy.jpg",
+    "width": 3264,
+    "height": 1836,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Computer keyboard privacy established by partially closing laptop",
+    "file": "privacy.jpg",
+    "alt": "A person partially closing a laptop for privacy",
+    "crop_pixels": [
+      1080,
+      432
+    ],
+    "crop_box": [
+      0,
+      320,
+      3264,
+      1626
+    ],
+    "modification": "Cropped to a landscape strip; resized down where appropriate. No upsampling.",
+    "print_size_pt": [
+      326.4,
+      130.56
+    ]
+  },
+  "server": {
+    "title": "Front of server racks at NERSC.jpg",
+    "credit": "Derrick Coetzee from Berkeley, CA, USA",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Front_of_server_racks_at_NERSC.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Front_of_server_racks_at_NERSC.jpg",
+    "width": 4288,
+    "height": 2848,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "With overhead cable railing at top. CC0 waiver: To the extent possible under law, I waive all copyright and related or neighboring rights to this work.",
+    "file": "server.jpg",
+    "alt": "Rows of server cabinets",
+    "crop_pixels": [
+      1440,
+      576
+    ],
+    "crop_box": null,
+    "modification": "Cropped and downsampled without upsampling; adapted image retains original license.",
+    "print_size_pt": [
+      326.4,
+      130.56
+    ]
+  },
+  "workdesk": {
+    "title": "Desk-laptop-notebook-pen (23958719819).jpg",
+    "credit": "www.Pixel.la Free Stock Photos",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Desk-laptop-notebook-pen_(23958719819).jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Desk-laptop-notebook-pen_%2823958719819%29.jpg",
+    "width": 4272,
+    "height": 2848,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "desk-laptop-notebook-pen",
+    "file": "workdesk.jpg",
+    "alt": "Laptop and notebook on a work desk",
+    "crop_pixels": [
+      1080,
+      432
+    ],
+    "crop_box": [
+      0,
+      598,
+      4272,
+      2307
+    ],
+    "modification": "Cropped to a landscape strip; resized down where appropriate. No upsampling.",
+    "print_size_pt": [
+      326.4,
+      130.56
+    ]
+  },
+  "folder2": {
+    "title": "A4 - A5 - A6 folders - C1.jpg",
+    "credit": "Fructibus",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:A4_-_A5_-_A6_folders_-_C1.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/9/9b/A4_-_A5_-_A6_folders_-_C1.jpg",
+    "width": 3456,
+    "height": 3524,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "A4 - A5 - A6 folders",
+    "file": "folder2.jpg",
+    "alt": "A4 - A5 - A6 folders - C1",
+    "crop_pixels": [
+      1440,
+      1467
+    ],
+    "modification": "Cropped and downsampled without upsampling; adapted image retains original license.",
+    "crop_box": null,
+    "print_size_pt": [
+      197.89,
+      201.6
+    ]
+  },
+  "computer": {
+    "title": "Backlit Laptop Keyboard.jpg",
+    "credit": "Gre123gr",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Backlit_Laptop_Keyboard.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Backlit_Laptop_Keyboard.jpg",
+    "width": 17280,
+    "height": 12960,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "A keyboard of a laptop, with a backlight.",
+    "file": "computer.jpg",
+    "alt": "Backlit Laptop Keyboard",
+    "crop_pixels": [
+      1120,
+      841
+    ],
+    "modification": "Cropped from licensed original for print; never upsampled.",
+    "print_size_pt": [
+      268.8,
+      201.6
+    ]
+  },
+  "mailblack": {
+    "title": "Black Mailbox.jpg",
+    "credit": "Samiknoov",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Black_Mailbox.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Black_Mailbox.jpg",
+    "width": 4000,
+    "height": 3000,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Black mailbox mounted on a fence",
+    "file": "mailblack.jpg",
+    "alt": "Black Mailbox",
+    "crop_pixels": [
+      1440,
+      1080
+    ],
+    "modification": "Cropped and downsampled without upsampling; adapted image retains original license.",
+    "crop_box": null,
+    "print_size_pt": [
+      268.8,
+      201.6
+    ]
+  },
+  "mailbox14": {
+    "title": "CanadaPostCommunityMailboxes14.jpg",
+    "credit": "Raysonho @ Open Grid Scheduler / Scalable Grid Engine",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:CanadaPostCommunityMailboxes14.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/CanadaPostCommunityMailboxes14.jpg",
+    "width": 4928,
+    "height": 3264,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Canada Post Community Mail Boxes at Sciberras Road & Ashglen Way in Unionville, ON",
+    "file": "mailbox14.jpg",
+    "alt": "CanadaPostCommunityMailboxes14",
+    "crop_pixels": [
+      1000,
+      662
+    ],
+    "modification": "Resized down where necessary; no upscaling.",
+    "print_size_pt": [
+      304.532,
+      201.6
+    ]
+  },
+  "mailbox4": {
+    "title": "CanadaPostCommunityMailboxes4.JPG",
+    "credit": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:CanadaPostCommunityMailboxes4.JPG",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/CanadaPostCommunityMailboxes4.JPG",
+    "width": 4928,
+    "height": 3264,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Canada Post Community Mail Boxes",
+    "file": "mailbox4.jpg",
+    "alt": "CanadaPostCommunityMailboxes4",
+    "crop_pixels": [
+      1269,
+      840
+    ],
+    "modification": "Cropped from licensed original for print; never upsampled.",
+    "print_size_pt": [
+      304.532,
+      201.6
+    ]
+  },
+  "mailbox10": {
+    "title": "CanadaPostCommunityMailboxes6.jpg",
+    "credit": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:CanadaPostCommunityMailboxes6.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/CanadaPostCommunityMailboxes6.jpg",
+    "width": 3264,
+    "height": 4928,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Canada Post Community Mail Boxes",
+    "file": "mailbox10.jpg",
+    "alt": "CanadaPostCommunityMailboxes6",
+    "crop_pixels": [
+      563,
+      850
+    ],
+    "modification": "Resized down where necessary; no upscaling.",
+    "print_size_pt": [
+      133.53,
+      201.6
+    ]
+  },
+  "mailbox7": {
+    "title": "CanadaPostCommunityMailboxes7.jpg",
+    "credit": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:CanadaPostCommunityMailboxes7.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/CanadaPostCommunityMailboxes7.jpg",
+    "width": 3264,
+    "height": 4928,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Canada Post Community Mail Boxes",
+    "file": "mailbox7.jpg",
+    "alt": "CanadaPostCommunityMailboxes7",
+    "crop_pixels": [
+      563,
+      850
+    ],
+    "modification": "Resized down where necessary; no upscaling.",
+    "print_size_pt": [
+      133.53,
+      201.6
+    ]
+  },
+  "mailbox2": {
+    "title": "CanadaPostMailbox2.JPG",
+    "credit": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:CanadaPostMailbox2.JPG",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/CanadaPostMailbox2.JPG",
+    "width": 4928,
+    "height": 3264,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Canada Post mailbox in Markham.",
+    "file": "mailbox2.jpg",
+    "alt": "CanadaPostMailbox2",
+    "crop_pixels": [
+      1000,
+      662
+    ],
+    "modification": "Resized down where necessary; no upscaling."
+  },
+  "office": {
+    "title": "Computer office.jpg",
+    "credit": "Mustysummy",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Computer_office.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Computer_office.jpg",
+    "width": 3120,
+    "height": 4160,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Computer Room",
+    "file": "office.jpg",
+    "alt": "Computer office",
+    "crop_pixels": [
+      637,
+      850
+    ],
+    "modification": "Resized down where necessary; no upscaling.",
+    "print_size_pt": [
+      151.081,
+      201.6
+    ]
+  },
+  "desk3": {
+    "title": "Desk-laptop-notebook-table (23697249344).jpg",
+    "credit": "www.Pixel.la Free Stock Photos",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Desk-laptop-notebook-table_(23697249344).jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Desk-laptop-notebook-table_%2823697249344%29.jpg",
+    "width": 5262,
+    "height": 3508,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "desk-laptop-notebook-table",
+    "file": "desk3.jpg",
+    "alt": "Desk-laptop-notebook-table (23697249344)",
+    "crop_pixels": [
+      1260,
+      841
+    ],
+    "modification": "Cropped from licensed original for print; never upsampled.",
+    "print_size_pt": [
+      302.249,
+      201.6
+    ]
+  },
+  "desk2": {
+    "title": "Desk-laptop-working-technology (24299511976).jpg",
+    "credit": "www.Pixel.la Free Stock Photos",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Desk-laptop-working-technology_(24299511976).jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/0/02/Desk-laptop-working-technology_%2824299511976%29.jpg",
+    "width": 5253,
+    "height": 3502,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "desk-laptop-working-technology",
+    "file": "desk2.jpg",
+    "alt": "Desk-laptop-working-technology (24299511976)",
+    "crop_pixels": [
+      1440,
+      960
+    ],
+    "modification": "Cropped and downsampled without upsampling; adapted image retains original license.",
+    "crop_box": null,
+    "print_size_pt": [
+      302.4,
+      201.6
+    ]
+  },
+  "calculator": {
+    "title": "Desktop with laptop and calculator (Unsplash).jpg",
+    "credit": "AnonymousUnknown author",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Desktop_with_laptop_and_calculator_(Unsplash).jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Desktop_with_laptop_and_calculator_%28Unsplash%29.jpg",
+    "width": 4032,
+    "height": 3024,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Desk",
+    "file": "calculator.jpg",
+    "alt": "Desktop with laptop and calculator (Unsplash)",
+    "crop_pixels": [
+      1440,
+      1080
+    ],
+    "modification": "Cropped and downsampled without upsampling; adapted image retains original license.",
+    "crop_box": null,
+    "print_size_pt": [
+      268.8,
+      201.6
+    ]
+  },
+  "pencil": {
+    "title": "Pencil time.jpg",
+    "credit": "Skeletons are the axiom",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Pencil_time.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Pencil_time.jpg",
+    "width": 1152,
+    "height": 706,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "the body of a pencil over a desk, a touchpad, a small part of a folder, and most of a piece of paper",
+    "file": "pencil.jpg",
+    "alt": "Pencil time",
+    "crop_pixels": [
+      1000,
+      613
+    ],
+    "modification": "Resized down where necessary; no upscaling."
+  },
+  "power": {
+    "title": "UPS Power Management Module, racks with network cabling in NERSC data center.jpg",
+    "credit": "Derrick Coetzee from Berkeley, CA, USA",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:UPS_Power_Management_Module,_racks_with_network_cabling_in_NERSC_data_center.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/UPS_Power_Management_Module%2C_racks_with_network_cabling_in_NERSC_data_center.jpg",
+    "width": 4288,
+    "height": 2848,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "CC0 waiver: To the extent possible under law, I waive all copyright and related or neighboring rights to this work.",
+    "file": "power.jpg",
+    "alt": "UPS Power Management Module, racks with network cabling in NERSC data center",
+    "crop_pixels": [
+      1266,
+      841
+    ],
+    "modification": "Cropped from licensed original for print; never upsampled.",
+    "print_size_pt": [
+      303.614,
+      201.6
+    ]
+  },
+  "mailbox6": {
+    "title": "CanadaPostMailbox6.jpg",
+    "credit": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:CanadaPostMailbox6.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/CanadaPostMailbox6.jpg",
+    "width": 3264,
+    "height": 4928,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Canada Post mailbox in Richmond Hill",
+    "file": "mailbox6.jpg",
+    "alt": "CanadaPostMailbox6",
+    "crop_pixels": [
+      563,
+      850
+    ],
+    "modification": "Resized down where necessary; no upscaling.",
+    "print_size_pt": [
+      133.53,
+      201.6
+    ]
+  },
+  "mailbox9": {
+    "title": "CanadaPostMailbox7.jpg",
+    "credit": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:CanadaPostMailbox7.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/8/84/CanadaPostMailbox7.jpg",
+    "width": 4928,
+    "height": 3264,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Closeup photo of a Canada Post mailbox.",
+    "file": "mailbox9.jpg",
+    "alt": "CanadaPostMailbox7",
+    "crop_pixels": [
+      960,
+      636
+    ],
+    "modification": "Resized down where necessary; no upscaling.",
+    "print_size_pt": [
+      304.302,
+      201.6
+    ]
+  },
+  "code3": {
+    "title": "ComputerProgrammer.jpg",
+    "credit": "Free-Photos from Pixabay",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:ComputerProgrammer.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/1/15/ComputerProgrammer.jpg",
+    "width": 5472,
+    "height": 3648,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Computer programmer typing code.",
+    "file": "code3.jpg",
+    "alt": "ComputerProgrammer",
+    "crop_pixels": [
+      1440,
+      960
+    ],
+    "modification": "Cropped and downsampled without upsampling; adapted image retains original license.",
+    "crop_box": null,
+    "print_size_pt": [
+      302.4,
+      201.6
+    ]
+  },
+  "switch2": {
+    "title": "EthernetSwitch2.jpg",
+    "credit": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:EthernetSwitch2.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/EthernetSwitch2.jpg",
+    "width": 4608,
+    "height": 3072,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Ethernet switch & colorful ethernet cables. Mostly 5 and 5e (black), but also HELIX / HI-TEMP CABLE (grey) S/FTP",
+    "file": "switch2.jpg",
+    "alt": "EthernetSwitch2",
+    "crop_pixels": [
+      960,
+      640
+    ],
+    "modification": "Resized down where necessary; no upscaling.",
+    "print_size_pt": [
+      302.4,
+      201.6
+    ]
+  },
+  "disk2": {
+    "title": "HardDiskCloseup2.jpg",
+    "credit": "Raysonho @ Open Grid Scheduler / Grid Engine",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:HardDiskCloseup2.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/HardDiskCloseup2.jpg",
+    "width": 2966,
+    "height": 1977,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Closeup photo of a Hard Drive.",
+    "file": "disk2.jpg",
+    "alt": "HardDiskCloseup2",
+    "crop_pixels": [
+      1260,
+      840
+    ],
+    "modification": "Cropped from licensed original for print; never upsampled.",
+    "print_size_pt": [
+      302.4,
+      201.6
+    ]
+  },
+  "padlock": {
+    "title": "Jason-blackeye-198848-unsplash.jpg",
+    "credit": "Jason Blackeye",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Jason-blackeye-198848-unsplash.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Jason-blackeye-198848-unsplash.jpg",
+    "width": 5874,
+    "height": 3916,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Green fence padlock",
+    "file": "padlock.jpg",
+    "alt": "Jason-blackeye-198848-unsplash",
+    "crop_pixels": [
+      960,
+      640
+    ],
+    "modification": "Resized down where necessary; no upscaling.",
+    "print_size_pt": [
+      302.4,
+      201.6
+    ]
+  },
+  "keyboard": {
+    "title": "Keyboard of a laptop.jpg",
+    "credit": "Sa'Adat-E-Zubaire",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Keyboard_of_a_laptop.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Keyboard_of_a_laptop.jpg",
+    "width": 4064,
+    "height": 3048,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "This a picture of a laptop's (2015s HP ProBook) keyboard",
+    "file": "keyboard.jpg",
+    "alt": "Keyboard of a laptop",
+    "crop_pixels": [
+      1120,
+      840
+    ],
+    "modification": "Cropped from licensed original for print; never upsampled.",
+    "print_size_pt": [
+      268.8,
+      201.6
+    ]
+  },
+  "code2": {
+    "title": "Laptop Programmcode.jpg",
+    "credit": "Negative Space",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Laptop_Programmcode.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/1/17/Laptop_Programmcode.jpg",
+    "width": 5472,
+    "height": 3648,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Laptop Programmcode",
+    "file": "code2.jpg",
+    "alt": "Laptop Programmcode",
+    "crop_pixels": [
+      1260,
+      840
+    ],
+    "modification": "Cropped from licensed original for print; never upsampled.",
+    "print_size_pt": [
+      302.4,
+      201.6
+    ]
+  },
+  "workspace": {
+    "title": "Laptop on a desk.jpg",
+    "credit": "Radek Grzybowski",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Laptop_on_a_desk.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Laptop_on_a_desk.jpg",
+    "width": 3165,
+    "height": 2334,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "A laptop on an desk (szene of work).",
+    "file": "workspace.jpg",
+    "alt": "Laptop on a desk",
+    "crop_pixels": [
+      1139,
+      840
+    ],
+    "modification": "Cropped from licensed original for print; never upsampled.",
+    "print_size_pt": [
+      273.356,
+      201.6
+    ]
+  },
+  "notepad": {
+    "title": "Laptop picture with notepad.jpg",
+    "credit": "Eric Bailey",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Laptop_picture_with_notepad.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Laptop_picture_with_notepad.jpg",
+    "width": 1080,
+    "height": 1080,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "A typical scene at my desk",
+    "file": "notepad.jpg",
+    "alt": "Laptop picture with notepad",
+    "crop_pixels": [
+      1080,
+      1080
+    ],
+    "modification": "Cropped and downsampled without upsampling; adapted image retains original license.",
+    "crop_box": null,
+    "print_size_pt": [
+      201.6,
+      201.6
+    ]
+  },
+  "library": {
+    "title": "Monochrome MacBook in Library.jpg",
+    "credit": "Ghost Presenter",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Monochrome_MacBook_in_Library.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Monochrome_MacBook_in_Library.jpg",
+    "width": 4896,
+    "height": 3264,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "A monochrome photo of a MacBook Laptop Computer on a Library Desk",
+    "file": "library.jpg",
+    "alt": "Monochrome MacBook in Library",
+    "crop_pixels": [
+      960,
+      640
+    ],
+    "modification": "Resized down where necessary; no upscaling.",
+    "print_size_pt": [
+      302.4,
+      201.6
+    ]
+  },
+  "notes": {
+    "title": "NOTES-change11 (6787093296).jpg",
+    "credit": "Giulia Forsythe",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:NOTES-change11_(6787093296).jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/6/63/NOTES-change11_%286787093296%29.jpg",
+    "width": 1440,
+    "height": 2160,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "On the plane when all electronic devices needed to be put away, I pulled out a PAPER notebook and a PEN and I sketched some of the ideas that resonated with me. It took a few pages.",
+    "file": "notes.jpg",
+    "alt": "NOTES-change11 (6787093296)",
+    "crop_pixels": [
+      567,
+      850
+    ],
+    "modification": "Resized down where necessary; no upscaling.",
+    "print_size_pt": [
+      134.479,
+      201.6
+    ]
+  },
+  "ssd2": {
+    "title": "OCPC SATA SSD.jpg",
+    "credit": "KMBDENNISTRIDENT",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:OCPC_SATA_SSD.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/b/b1/OCPC_SATA_SSD.jpg",
+    "width": 3024,
+    "height": 4032,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "ↄ⃝ Copyleft KMBDENNISTRIDENT, All Right Reversed OCPC SSD SATA 3 240GB",
+    "file": "ssd2.jpg",
+    "alt": "OCPC SATA SSD",
+    "crop_pixels": [
+      637,
+      850
+    ],
+    "modification": "Resized down where necessary; no upscaling.",
+    "print_size_pt": [
+      151.081,
+      201.6
+    ]
+  },
+  "pen": {
+    "title": "Pen on a notebook (Unsplash).jpg",
+    "credit": "Thomas Martinsen faceline",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Pen_on_a_notebook_(Unsplash).jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Pen_on_a_notebook_%28Unsplash%29.jpg",
+    "width": 4811,
+    "height": 2844,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Thomas Martinsen 2014-11-02",
+    "file": "pen.jpg",
+    "alt": "Pen on a notebook (Unsplash)",
+    "crop_pixels": [
+      960,
+      567
+    ],
+    "modification": "Resized down where necessary; no upscaling.",
+    "print_size_pt": [
+      326.4,
+      192.78
+    ]
+  },
+  "switch3": {
+    "title": "ProCurveSwitch.jpg",
+    "credit": "Open Grid Scheduler / Grid Engine",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:ProCurveSwitch.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/9/96/ProCurveSwitch.jpg",
+    "width": 4928,
+    "height": 3264,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "ProCurve Gigabit Ethernet Switch",
+    "file": "switch3.jpg",
+    "alt": "ProCurveSwitch",
+    "crop_pixels": [
+      960,
+      636
+    ],
+    "modification": "Resized down where necessary; no upscaling.",
+    "print_size_pt": [
+      304.302,
+      201.6
+    ]
+  },
+  "racks": {
+    "title": "Rear of distributed filesystem servers in rack at NERSC.jpg",
+    "credit": "Derrick Coetzee from Berkeley, CA, USA",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Rear_of_distributed_filesystem_servers_in_rack_at_NERSC.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Rear_of_distributed_filesystem_servers_in_rack_at_NERSC.jpg",
+    "width": 2536,
+    "height": 3818,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "CC0 waiver: To the extent possible under law, I waive all copyright and related or neighboring rights to this work.",
+    "file": "racks.jpg",
+    "alt": "Rear of distributed filesystem servers in rack at NERSC",
+    "crop_pixels": [
+      565,
+      850
+    ],
+    "modification": "Resized down where necessary; no upscaling.",
+    "print_size_pt": [
+      134.005,
+      201.6
+    ]
+  },
+  "rackrear": {
+    "title": "Rear of rack at NERSC data center.jpg",
+    "credit": "Derrick Coetzee from Berkeley, CA, USA",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Rear_of_rack_at_NERSC_data_center.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Rear_of_rack_at_NERSC_data_center.jpg",
+    "width": 2848,
+    "height": 4288,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "CC0 waiver: To the extent possible under law, I waive all copyright and related or neighboring rights to this work.",
+    "file": "rackrear.jpg",
+    "alt": "Rear of rack at NERSC data center",
+    "crop_pixels": [
+      565,
+      850
+    ],
+    "modification": "Resized down where necessary; no upscaling.",
+    "print_size_pt": [
+      134.005,
+      201.6
+    ]
+  },
+  "mailoffice": {
+    "title": "Royal Mail Sorting Office, High Street, Newhaven (June 2023).jpg",
+    "credit": "User:Hassocks5489",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Royal_Mail_Sorting_Office,_High_Street,_Newhaven_(June_2023).jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Royal_Mail_Sorting_Office%2C_High_Street%2C_Newhaven_%28June_2023%29.jpg",
+    "width": 3000,
+    "height": 2000,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Royal Mail Sorting Office, High Street, Newhaven, District of Lewes, East Sussex, England.",
+    "file": "mailoffice.jpg",
+    "alt": "Royal Mail Sorting Office, High Street, Newhaven (June 2023)",
+    "crop_pixels": [
+      1260,
+      840
+    ],
+    "modification": "Cropped from licensed original for print; never upsampled.",
+    "print_size_pt": [
+      302.4,
+      201.6
+    ]
+  },
+  "code5": {
+    "title": "RustCodeOnScreen.jpg",
+    "credit": "Slashme",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:RustCodeOnScreen.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/8/8f/RustCodeOnScreen.jpg",
+    "width": 1523,
+    "height": 1438,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "A photograph of Rust code on a laptop screen",
+    "file": "code5.jpg",
+    "alt": "RustCodeOnScreen",
+    "crop_pixels": [
+      1440,
+      1358
+    ],
+    "modification": "Cropped and downsampled without upsampling; adapted image retains original license.",
+    "crop_box": null,
+    "print_size_pt": [
+      213.773,
+      201.6
+    ]
+  },
+  "transparentlock": {
+    "title": "SeeThruPadlockOpening.JPG",
+    "credit": "Simon Speed",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:SeeThruPadlockOpening.JPG",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/SeeThruPadlockOpening.JPG",
+    "width": 2310,
+    "height": 2608,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "A transparent padlock for lock-picking practice,with the key inserted and being turned.",
+    "file": "transparentlock.jpg",
+    "alt": "SeeThruPadlockOpening",
+    "crop_pixels": [
+      753,
+      850
+    ],
+    "modification": "Resized down where necessary; no upscaling.",
+    "print_size_pt": [
+      178.594,
+      201.6
+    ]
+  },
+  "datacenter": {
+    "title": "Server QoS.jpg",
+    "credit": "Cryoman",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Server_QoS.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Server_QoS.jpg",
+    "width": 1944,
+    "height": 2592,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Pohled ro racků s řídicím serverem pro zajištění QoS pro internetového poskytovatele.",
+    "file": "datacenter.jpg",
+    "alt": "Server QoS",
+    "crop_pixels": [
+      637,
+      850
+    ],
+    "modification": "Resized down where necessary; no upscaling.",
+    "print_size_pt": [
+      151.081,
+      201.6
+    ]
+  },
+  "monitoring": {
+    "title": "Technician monitoring room at NERSC data center.jpg",
+    "credit": "Derrick Coetzee from Berkeley, CA, USA",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Technician_monitoring_room_at_NERSC_data_center.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Technician_monitoring_room_at_NERSC_data_center.jpg",
+    "width": 4304,
+    "height": 2860,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "CC0 waiver: To the extent possible under law, I waive all copyright and related or neighboring rights to this work.",
+    "file": "monitoring.jpg",
+    "alt": "Technician monitoring room at NERSC data center",
+    "crop_pixels": [
+      960,
+      638
+    ],
+    "modification": "Resized down where necessary; no upscaling.",
+    "print_size_pt": [
+      303.348,
+      201.6
+    ]
+  },
+  "monitoring2": {
+    "title": "Technician monitoring room at NERSC data center (2).jpg",
+    "credit": "Derrick Coetzee from Berkeley, CA, USA",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Technician_monitoring_room_at_NERSC_data_center_(2).jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/8/86/Technician_monitoring_room_at_NERSC_data_center_%282%29.jpg",
+    "width": 4092,
+    "height": 2718,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "CC0 waiver: To the extent possible under law, I waive all copyright and related or neighboring rights to this work.",
+    "file": "monitoring2.jpg",
+    "alt": "Technician monitoring room at NERSC data center (2)",
+    "crop_pixels": [
+      1440,
+      957
+    ],
+    "modification": "Cropped and downsampled without upsampling; adapted image retains original license.",
+    "crop_box": null,
+    "print_size_pt": [
+      303.348,
+      201.6
+    ]
+  },
+  "service": {
+    "title": "Technician with laptop working on server rack at NERSC.jpg",
+    "credit": "Derrick Coetzee from Berkeley, CA, USA",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Technician_with_laptop_working_on_server_rack_at_NERSC.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Technician_with_laptop_working_on_server_rack_at_NERSC.jpg",
+    "width": 4288,
+    "height": 2848,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "CC0 waiver: To the extent possible under law, I waive all copyright and related or neighboring rights to this work.",
+    "file": "service.jpg",
+    "alt": "Technician with laptop working on server rack at NERSC",
+    "crop_pixels": [
+      1264,
+      840
+    ],
+    "modification": "Cropped from licensed original for print; never upsampled.",
+    "print_size_pt": [
+      303.348,
+      201.6
+    ]
+  },
+  "writer": {
+    "title": "Woman writing on a notebook with a pen.jpg",
+    "credit": "Kristin Hardwick",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Woman_writing_on_a_notebook_with_a_pen.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Woman_writing_on_a_notebook_with_a_pen.jpg",
+    "width": 5760,
+    "height": 3840,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "Woman writing on a notebook with a pen",
+    "file": "writer.jpg",
+    "alt": "Woman writing on a notebook with a pen",
+    "crop_pixels": [
+      960,
+      640
+    ],
+    "modification": "Resized down where necessary; no upscaling.",
+    "print_size_pt": [
+      302.4,
+      201.6
+    ]
+  },
+  "workspace2": {
+    "title": "Workspace Setup.jpg",
+    "credit": "FreshDev",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Workspace_Setup.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Workspace_Setup.jpg",
+    "width": 4032,
+    "height": 3024,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "This is a picture of my work setup at home I use on a daily basis for work.",
+    "file": "workspace2.jpg",
+    "alt": "Workspace Setup",
+    "crop_pixels": [
+      960,
+      720
+    ],
+    "modification": "Resized down where necessary; no upscaling.",
+    "print_size_pt": [
+      268.8,
+      201.6
+    ]
+  },
+  "newkeyboard": {
+    "title": "MacBook Pro Keyboard.jpg",
+    "credit": "DiscoA340",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:MacBook_Pro_Keyboard.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/MacBook_Pro_Keyboard.jpg",
+    "width": 4000,
+    "height": 3000,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "2012 MacBook Pro Keyboard.",
+    "file": "newkeyboard.jpg",
+    "alt": "MacBook Pro Keyboard",
+    "crop_pixels": [
+      960,
+      720
+    ],
+    "modification": "Resized down where necessary; no upscaling.",
+    "print_size_pt": [
+      268.8,
+      201.6
+    ]
+  },
+  "walker": {
+    "title": "Person walking between Hopper Cray XE6 racks.jpg",
+    "credit": "Derrick Coetzee from Berkeley, CA, USA",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Person_walking_between_Hopper_Cray_XE6_racks.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Person_walking_between_Hopper_Cray_XE6_racks.jpg",
+    "width": 2684,
+    "height": 4041,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "The service area behind Hopper, a supercomputer housed at NERSC, forms a narrow tunnel. Here one of the attendees in my group is walking through it. The painted racks are on the right - I think the racks on the left also belong to Hopper. CC0 waiver: To the extent possible under law, I waive all copyright and related or neighboring rights to this work.",
+    "file": "walker.jpg",
+    "alt": "Person walking between Hopper Cray XE6 racks",
+    "crop_pixels": [
+      565,
+      850
+    ],
+    "modification": "Resized down where necessary; no upscaling.",
+    "print_size_pt": [
+      134.005,
+      201.6
+    ]
+  },
+  "hopper": {
+    "title": "Rear of Hopper Cray XE6 racks.jpg",
+    "credit": "Derrick Coetzee from Berkeley, CA, USA",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:Rear_of_Hopper_Cray_XE6_racks.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Rear_of_Hopper_Cray_XE6_racks.jpg",
+    "width": 2848,
+    "height": 4288,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "The area behind the racks containing Hopper, a supercomputer at NERSC. Each is labelled with blue tape and a handwritten alphanumeric identifier. CC0 waiver: To the extent possible under law, I waive all copyright and related or neighboring rights to this work.",
+    "file": "hopper.jpg",
+    "alt": "Rear of Hopper Cray XE6 racks",
+    "crop_pixels": [
+      565,
+      850
+    ],
+    "modification": "Resized down where necessary; no upscaling.",
+    "print_size_pt": [
+      134.005,
+      201.6
+    ]
+  },
+  "ups": {
+    "title": "UPS Power Management Module, iDataPlex racks with network cabling in NERSC data center (2).jpg",
+    "credit": "D Coetzee",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source": "https://commons.wikimedia.org/wiki/File:UPS_Power_Management_Module,_iDataPlex_racks_with_network_cabling_in_NERSC_data_center_(2).jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/UPS_Power_Management_Module%2C_iDataPlex_racks_with_network_cabling_in_NERSC_data_center_%282%29.jpg",
+    "width": 4036,
+    "height": 2682,
+    "usage_terms": "Creative Commons Zero, Public Domain Dedication",
+    "description": "UPS Power Management Module, racks with network cabling in NERSC data center (2) With James Demmel at left. CC0 waiver: To the extent possible under law, I waive all copyright and related or neighboring rights to this work.",
+    "file": "ups.jpg",
+    "alt": "UPS Power Management Module, iDataPlex racks with network cabling in NERSC data center (2)",
+    "crop_pixels": [
+      960,
+      638
+    ],
+    "modification": "Resized down where necessary; no upscaling.",
+    "print_size_pt": [
+      303.348,
+      201.6
+    ]
+  },
+  "cover-admin": {
+    "title": "Servers in a Rack.jpg",
+    "credit": "Abigor",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Servers_in_a_Rack.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/7/74/Servers_in_a_Rack.jpg",
+    "file": "cover-admin.jpg",
+    "alt": "Servers in a Rack",
+    "quality": "Wikimedia Quality image; featured on Indonesian Wikipedia",
+    "width": 1886,
+    "height": 2835,
+    "crop_pixels": [
+      1886,
+      1257
+    ],
+    "modification": "Cropped and downsampled without upsampling; adapted image retains original license.",
+    "crop_box": null
+  },
+  "cover-user": {
+    "title": "Backlit keyboard.jpg",
+    "credit": "© User:Colin / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Backlit_keyboard.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Backlit_keyboard.jpg",
+    "file": "cover-user.jpg",
+    "alt": "Backlit keyboard",
+    "quality": "Wikimedia Commons featured and quality image",
+    "width": 4357,
+    "height": 2451,
+    "crop_pixels": [
+      2700,
+      1800
+    ],
+    "modification": "Cropped and downsampled without upsampling; adapted image retains original license.",
+    "crop_box": null
+  },
+  "cover-tech": {
+    "title": "2025 Wnętrze komputera PC.jpg",
+    "credit": "Jacek Halicki",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:2025_Wn%C4%99trze_komputera_PC.jpg",
+    "asset_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/2025_Wn%C4%99trze_komputera_PC.jpg",
+    "file": "cover-tech.jpg",
+    "alt": "2025 Wnętrze komputera PC",
+    "quality": "Wikimedia Quality image; featured on Polish Wikipedia",
+    "width": 3028,
+    "height": 3028,
+    "crop_pixels": [
+      2700,
+      1800
+    ],
+    "modification": "Cropped and downsampled without upsampling; adapted image retains original license.",
+    "crop_box": null
+  }
+}
