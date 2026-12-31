@@ -1,0 +1,33 @@
+# Create authorized users using cPanel Directory Privacy before using this folder.
+AuthType Basic
+AuthName "Protected SafeRoute Mail saferoute-admin"
+AuthUserFile "/home/rossrtqa/.htpasswds/public_html/domains/rossblaettner.com/email/saferoute-admin/passwd"
+Require valid-user
+
+# MERGE with cPanel-generated Directory Privacy directives. Do not overwrite them.
+# Apache 2.4; if the host disallows an override, consult hosting support.
+<Files "admin.cgi">
+    SetHandler cgi-script
+</Files>
+# The CGI reads this file locally only after checking HTTPS + REMOTE_USER.
+<Files "index.html">
+    Require all denied
+</Files>
+<Files "dot-htaccess.txt">
+    Require all denied
+</Files>
+# Additional protected tools endpoint; all assets served via the authenticated HTTPS CGI.
+<Files "tools.cgi">
+    SetHandler cgi-script
+</Files>
+<FilesMatch "^(mail-library\.mjs|vendor-lock\.json|catalog\.html|catalog\.js|tools\.html|tools\.js|mime\.mjs|openpgp-engine\.mjs|openpgp\.min\.mjs)$">
+    Require all denied
+</FilesMatch>
+
+
+<Files "quick.cgi">
+    SetHandler cgi-script
+</Files>
+<Files "quick.html">
+    Require all denied
+</Files>
