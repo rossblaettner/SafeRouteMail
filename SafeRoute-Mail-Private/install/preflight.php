@@ -13,7 +13,7 @@ function checks(string $state): array {
     $add('Private state directory','Owner-only, writable',(fileperms($state)&0777)===0700&&is_writable($state));
     $add('GnuPG executable','Default /usr/bin/gpg checked; configurable later',is_executable('/usr/bin/gpg'),false);
     $add('CLI PHP interpreter','Must test actual configured cPanel interpreter separately',false,false);
-    $add('MariaDB connection / grants','Not tested; next implementation phase',false,false);
+    $add('MariaDB connection / grants','Tested at database provisioning',false,false);
     $add('Apache overrides / private HTTP denial','Require explicit host verification',false,false);
     return $rows;
 }

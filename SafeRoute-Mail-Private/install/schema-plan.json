@@ -1,0 +1,259 @@
+{
+  "source_sha256": "fe7e18053f8460925c614f4aacc20d96090803fe856083d5a5ba308b1a1e96d3",
+  "statements": [
+    "SET NAMES utf8mb4",
+    "CREATE TABLE `domains` (\n  `id` int(11) NOT NULL COMMENT 'PK',\n  `domain_name_or_tld` text NOT NULL COMMENT 'Example: for domain.com, one entry will contain com as the domain_name_or_tld entry. Then, another table entry row will populate domain_id_parent referencing the tld entry (.com), and contain the text: domain, as the domain_name_or_tld value.',\n  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),\n  `domain_id_parent` int(11) DEFAULT NULL COMMENT 'References an entry in the domains table to serve as the parent domain, making this entry a subdomain-dot of the referenced domain name entry. A tld specified in the domain_name_or_tld will have a null value in this column, to indicate that there is no parent domain for a tld.'\n) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+    "CREATE TABLE `email_addresses` (\n  `id` int(11) NOT NULL COMMENT 'Primary key',\n  `domain_id_at` int(11) NOT NULL COMMENT 'At suffix of email address, including domain name(s) and TLD',\n  `user_portion` text NOT NULL COMMENT 'Local/user portion of the email address',\n  `created_at` timestamp NOT NULL DEFAULT current_timestamp() COMMENT 'Record creation timestamp',\n  `expires_at` timestamp NULL DEFAULT NULL COMMENT 'Optional expiration timestamp',\n  `user_portion_hash` binary(32) GENERATED ALWAYS AS (unhex(sha2(`user_portion`,256))) STORED COMMENT 'Internal SHA-256 key used to enforce full user_portion uniqueness'\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Email address local-parts associated with externally managed domains'",
+    "CREATE TABLE `filters` (\n  `id` int(11) NOT NULL COMMENT 'Primary key',\n  `email_address_regex_match` text NOT NULL DEFAULT '/^[a-zA-Z0-9.!#$%&\\'*+/=?^_{|}~-]+@a-zA-Z0-9?(?:.a-zA-Z0-9?)*$/' COMMENT 'Default matches a valid email pattern (HTML5 specification)',\n  `description` text DEFAULT NULL COMMENT 'Purpose of filter entry',\n  `created_at` timestamp NOT NULL DEFAULT current_timestamp() COMMENT 'Record creation timestamp',\n  `sort_order` int(11) DEFAULT 0 COMMENT 'Sort order'\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Reusable email-address matching expressions'",
+    "CREATE TABLE `forwarders` (\n  `id` int(11) NOT NULL COMMENT 'Primary key',\n  `id_email_address_from` int(11) NOT NULL COMMENT 'Source email_addresses.id',\n  `id_email_address_to` int(11) NOT NULL COMMENT 'Destination email_addresses.id',\n  `id_ruleset` int(11) NOT NULL COMMENT 'References ruleset.id',\n  `created_at` timestamp NOT NULL DEFAULT current_timestamp() COMMENT 'Record creation timestamp',\n  `expires_at` timestamp NULL DEFAULT NULL COMMENT 'Optional expiration timestamp',\n  `forwarder_id_replaced_by` int(11) DEFAULT NULL COMMENT 'Successor forwarder ID; NULL means not replaced',\n  `description` text NOT NULL COMMENT 'Description of the forwarding rule'\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Email forwarding relationships, optional expiration, ruleset, and replacement chain'",
+    "CREATE TABLE `forwarder_import_exceptions` (\n  `id` int(11) NOT NULL,\n  `source_email` varchar(320) NOT NULL,\n  `cpanel_action` text NOT NULL,\n  `description` text NOT NULL,\n  `created_at` timestamp NOT NULL DEFAULT current_timestamp()\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='cPanel entries whose destination is not an email address'",
+    "CREATE TABLE `rules` (\n  `id` int(11) NOT NULL COMMENT 'Primary key',\n  `comparison_type` enum('matches','does not match') NOT NULL COMMENT 'Whether the associated filter must match or must not match',\n  `filter_id` int(11) NOT NULL COMMENT 'References filters.id',\n  `created_at` timestamp NOT NULL DEFAULT current_timestamp() COMMENT 'Record creation timestamp'\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Comparison rules that apply a match polarity to a filter'",
+    "CREATE TABLE `ruleset` (\n  `id` int(11) NOT NULL COMMENT 'Primary key',\n  `filter_id` int(11) NOT NULL COMMENT 'References filters.id',\n  `filter_order` int(11) NOT NULL DEFAULT 0 COMMENT 'Order in which the filter is evaluated',\n  `description` text NOT NULL COMMENT 'Description of this ruleset/filter assignment',\n  `created_at` timestamp NOT NULL DEFAULT current_timestamp() COMMENT 'Record creation timestamp'\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='Ordered filter assignments referenced by forwarders'",
+    "ALTER TABLE `domains`\n  ADD PRIMARY KEY (`id`)",
+    "ALTER TABLE `email_addresses`\n  ADD PRIMARY KEY (`id`),\n  ADD UNIQUE KEY `user_portion_domain_id_unique` (`domain_id_at`,`user_portion_hash`),\n  ADD KEY `domain_id` (`domain_id_at`),\n  ADD KEY `expires_at_index` (`expires_at`)",
+    "ALTER TABLE `filters`\n  ADD PRIMARY KEY (`id`),\n  ADD KEY `sort_order_index` (`sort_order`)",
+    "ALTER TABLE `forwarders`\n  ADD PRIMARY KEY (`id`),\n  ADD UNIQUE KEY `from_to_expires_unique` (`expires_at`,`id_email_address_from`,`id_email_address_to`),\n  ADD KEY `id_email_address_from_index` (`id_email_address_from`),\n  ADD KEY `id_email_address_to_index` (`id_email_address_to`),\n  ADD KEY `id_ruleset_index` (`id_ruleset`),\n  ADD KEY `forwarder_id_replaced_by_index` (`forwarder_id_replaced_by`),\n  ADD KEY `expires_at_index` (`expires_at`)",
+    "ALTER TABLE `forwarder_import_exceptions`\n  ADD PRIMARY KEY (`id`),\n  ADD UNIQUE KEY `uq_source_email` (`source_email`)",
+    "ALTER TABLE `rules`\n  ADD PRIMARY KEY (`id`),\n  ADD KEY `filter_id_index` (`filter_id`)",
+    "ALTER TABLE `ruleset`\n  ADD PRIMARY KEY (`id`),\n  ADD KEY `filter_id_index` (`filter_id`),\n  ADD KEY `filter_order_index` (`filter_order`)",
+    "ALTER TABLE `domains`\n  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT COMMENT 'PK'",
+    "ALTER TABLE `email_addresses`\n  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT COMMENT 'Primary key'",
+    "ALTER TABLE `filters`\n  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT COMMENT 'Primary key'",
+    "ALTER TABLE `forwarders`\n  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT COMMENT 'Primary key'",
+    "ALTER TABLE `forwarder_import_exceptions`\n  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT",
+    "ALTER TABLE `rules`\n  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT COMMENT 'Primary key'",
+    "ALTER TABLE `ruleset`\n  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT COMMENT 'Primary key'",
+    "ALTER TABLE `forwarders`\n  ADD CONSTRAINT `fk_forwarders_from_address` FOREIGN KEY (`id_email_address_from`) REFERENCES `email_addresses` (`id`),\n  ADD CONSTRAINT `fk_forwarders_replaced_by` FOREIGN KEY (`forwarder_id_replaced_by`) REFERENCES `forwarders` (`id`),\n  ADD CONSTRAINT `fk_forwarders_ruleset` FOREIGN KEY (`id_ruleset`) REFERENCES `ruleset` (`id`),\n  ADD CONSTRAINT `fk_forwarders_to_address` FOREIGN KEY (`id_email_address_to`) REFERENCES `email_addresses` (`id`)",
+    "ALTER TABLE `rules`\n  ADD CONSTRAINT `fk_rules_filter` FOREIGN KEY (`filter_id`) REFERENCES `filters` (`id`)",
+    "ALTER TABLE `ruleset`\n  ADD CONSTRAINT `fk_ruleset_filter` FOREIGN KEY (`filter_id`) REFERENCES `filters` (`id`)",
+    "SET time_zone = '+00:00'",
+    "CREATE TABLE IF NOT EXISTS imap_servers (\n id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,\n hostname VARCHAR(253) NOT NULL, port SMALLINT UNSIGNED NOT NULL DEFAULT 993,\n encryption_type ENUM('implicit_tls','starttls') NOT NULL DEFAULT 'implicit_tls',\n timeout_seconds SMALLINT UNSIGNED NOT NULL DEFAULT 20,\n description TEXT NULL, is_enabled TINYINT(1) NOT NULL DEFAULT 0,\n created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n UNIQUE KEY uq_imap_server (hostname,port,encryption_type)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+    "ALTER TABLE imap_servers\n ADD COLUMN IF NOT EXISTS tls_validation_policy ENUM('system_ca','system_ca_and_certificate_pin','system_ca_and_public_key_pin','custom_ca') NOT NULL DEFAULT 'system_ca',\n ADD COLUMN IF NOT EXISTS minimum_tls_version ENUM('1.2','1.3') NOT NULL DEFAULT '1.2',\n ADD COLUMN IF NOT EXISTS custom_ca_bundle_path VARCHAR(512) NULL,\n ADD COLUMN IF NOT EXISTS certificate_warning_days SMALLINT UNSIGNED NOT NULL DEFAULT 30,\n ADD COLUMN IF NOT EXISTS last_tls_verified_at DATETIME NULL",
+    "CREATE TABLE IF NOT EXISTS imap_mailboxes (\n id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,\n email_address_id INT NOT NULL, imap_server_id INT NOT NULL,\n username VARCHAR(320) NOT NULL,\n authentication_type ENUM('password','oauth2','app_password') NOT NULL DEFAULT 'password',\n credential_reference VARCHAR(128) NULL,\n destination_folder VARCHAR(255) NOT NULL DEFAULT 'INBOX',\n description TEXT NULL, is_enabled TINYINT(1) NOT NULL DEFAULT 0,\n last_verified_at TIMESTAMP NULL, created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,\n updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, expires_at TIMESTAMP NULL,\n UNIQUE KEY uq_imap_address (email_address_id),\n CONSTRAINT fk_imap_mail_email FOREIGN KEY(email_address_id) REFERENCES email_addresses(id) ON DELETE RESTRICT,\n CONSTRAINT fk_imap_mail_server FOREIGN KEY(imap_server_id) REFERENCES imap_servers(id) ON DELETE RESTRICT\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+    "ALTER TABLE imap_mailboxes\n ADD COLUMN IF NOT EXISTS imap_password BLOB NULL COMMENT 'Plaintext pending first use, then authenticated ciphertext envelope',\n ADD COLUMN IF NOT EXISTS password_encrypted_at DATETIME(6) NULL COMMENT 'UTC; NULL means pending encryption',\n ADD COLUMN IF NOT EXISTS password_encryption_key_id CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,\n ADD COLUMN IF NOT EXISTS pgp_encryption_policy ENUM('disabled','optional','required') NOT NULL DEFAULT 'required',\n ADD COLUMN IF NOT EXISTS pgp_encryption_format ENUM('pgp_mime','encrypted_eml') NOT NULL DEFAULT 'pgp_mime',\n ADD COLUMN IF NOT EXISTS pgp_protect_original_headers TINYINT(1) NOT NULL DEFAULT 1,\n ADD COLUMN IF NOT EXISTS pgp_outer_subject VARCHAR(255) NOT NULL DEFAULT 'Encrypted message',\n ADD COLUMN IF NOT EXISTS pgp_sign_messages TINYINT(1) NOT NULL DEFAULT 0",
+    "CREATE OR REPLACE TRIGGER trg_imap_password_insert BEFORE INSERT ON imap_mailboxes FOR EACH ROW\nBEGIN\n SET NEW.password_encrypted_at = NULL;\n SET NEW.password_encryption_key_id = NULL;\nEND",
+    "CREATE OR REPLACE TRIGGER trg_imap_password_update BEFORE UPDATE ON imap_mailboxes FOR EACH ROW\nBEGIN\n IF NOT (BINARY NEW.imap_password <=> BINARY OLD.imap_password) THEN\n  SET NEW.password_encrypted_at = NULL;\n  SET NEW.password_encryption_key_id = NULL;\n END IF;\nEND",
+    "CREATE TABLE IF NOT EXISTS security_credentials (\n id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,\n credential_name VARCHAR(128) NOT NULL UNIQUE,\n credential_type ENUM('imap_password','imap_app_password','imap_oauth2','smtp_password','smtp_oauth2','pgp_private_key','pgp_private_key_passphrase','database_password','tls_client_private_key') NOT NULL,\n storage_type ENUM('protected_file','encrypted_database','external_vault','environment_variable') NOT NULL DEFAULT 'protected_file',\n secret_reference VARCHAR(512) NOT NULL, description TEXT NULL, is_enabled TINYINT(1) NOT NULL DEFAULT 0,\n created_at DATETIME DEFAULT CURRENT_TIMESTAMP, updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n last_verified_at DATETIME NULL, expires_at DATETIME NULL, revoked_at DATETIME NULL\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+    "CREATE TABLE IF NOT EXISTS pgp_public_keys (\n id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,\n fingerprint VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,\n key_version TINYINT UNSIGNED NOT NULL DEFAULT 4,\n key_id VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NULL,\n public_key_armored MEDIUMTEXT CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n key_material_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n primary_user_id TEXT NULL, public_key_algorithm VARCHAR(64) NULL, key_bits INT UNSIGNED NULL, elliptic_curve VARCHAR(64) NULL,\n key_created_at DATETIME NOT NULL, key_expires_at DATETIME NULL,\n is_revoked TINYINT(1) NOT NULL DEFAULT 0, revoked_at DATETIME NULL, is_disabled TINYINT(1) NOT NULL DEFAULT 0,\n verification_method ENUM('unverified','manual_fingerprint','trusted_signature','verified_directory','administrator_provisioned') NOT NULL DEFAULT 'unverified',\n verified_at DATETIME NULL, verified_by VARCHAR(128) NULL, imported_at DATETIME DEFAULT CURRENT_TIMESTAMP,\n last_refreshed_at DATETIME NULL, description TEXT NULL,\n KEY ix_pgp_expiry(key_expires_at)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+    "CREATE TABLE IF NOT EXISTS pgp_subkeys (\n id INT NOT NULL AUTO_INCREMENT PRIMARY KEY, pgp_public_key_id INT NOT NULL,\n fingerprint VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,\n key_id VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin NULL, public_key_algorithm VARCHAR(64) NULL,\n key_bits INT UNSIGNED NULL, elliptic_curve VARCHAR(64) NULL,\n can_encrypt TINYINT(1) NOT NULL DEFAULT 0, can_sign TINYINT(1) NOT NULL DEFAULT 0,\n can_authenticate TINYINT(1) NOT NULL DEFAULT 0, can_certify TINYINT(1) NOT NULL DEFAULT 0,\n key_created_at DATETIME NOT NULL, key_expires_at DATETIME NULL, is_revoked TINYINT(1) NOT NULL DEFAULT 0,\n is_disabled TINYINT(1) NOT NULL DEFAULT 0, last_refreshed_at DATETIME NULL,\n CONSTRAINT fk_sf_pgp_sub_parent FOREIGN KEY(pgp_public_key_id) REFERENCES pgp_public_keys(id) ON DELETE RESTRICT\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+    "CREATE TABLE IF NOT EXISTS imap_mailbox_pgp_keys (\n id INT NOT NULL AUTO_INCREMENT PRIMARY KEY, imap_mailbox_id INT NOT NULL, pgp_public_key_id INT NOT NULL,\n key_role ENUM('recipient','recovery') NOT NULL DEFAULT 'recipient', is_preferred TINYINT(1) NOT NULL DEFAULT 0,\n is_enabled TINYINT(1) NOT NULL DEFAULT 0, approved_at DATETIME NULL, approved_by VARCHAR(128) NULL,\n effective_from DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, effective_until DATETIME NULL, revoked_at DATETIME NULL,\n created_at DATETIME DEFAULT CURRENT_TIMESTAMP, description TEXT NULL,\n UNIQUE KEY uq_sf_mail_key(imap_mailbox_id,pgp_public_key_id),\n CONSTRAINT fk_sf_mail_key_mail FOREIGN KEY(imap_mailbox_id) REFERENCES imap_mailboxes(id) ON DELETE RESTRICT,\n CONSTRAINT fk_sf_mail_key_pub FOREIGN KEY(pgp_public_key_id) REFERENCES pgp_public_keys(id) ON DELETE RESTRICT\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+    "CREATE TABLE IF NOT EXISTS tls_certificates (\n id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,\n certificate_pem MEDIUMTEXT CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n certificate_fingerprint_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,\n public_key_fingerprint_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n subject_dn TEXT NULL, issuer_dn TEXT NULL, serial_number VARCHAR(256) NULL, subject_alternative_names TEXT NULL,\n signature_algorithm VARCHAR(128) NULL, public_key_algorithm VARCHAR(64) NULL, public_key_bits INT UNSIGNED NULL,\n valid_from DATETIME NOT NULL, valid_until DATETIME NOT NULL, is_ca TINYINT(1) NULL,\n first_seen_at DATETIME DEFAULT CURRENT_TIMESTAMP, last_seen_at DATETIME DEFAULT CURRENT_TIMESTAMP,\n KEY ix_sf_tls_expiry(valid_until)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+    "CREATE TABLE IF NOT EXISTS imap_server_certificates (\n id INT NOT NULL AUTO_INCREMENT PRIMARY KEY, imap_server_id INT NOT NULL, certificate_id INT NOT NULL,\n chain_fingerprint_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n chain_position SMALLINT UNSIGNED NOT NULL, certificate_role ENUM('leaf','intermediate','root','unknown') NOT NULL DEFAULT 'unknown',\n first_seen_at DATETIME DEFAULT CURRENT_TIMESTAMP, last_seen_at DATETIME DEFAULT CURRENT_TIMESTAMP,\n UNIQUE KEY uq_sf_chain(imap_server_id,chain_fingerprint_sha256,chain_position),\n CONSTRAINT fk_sf_chain_server FOREIGN KEY(imap_server_id) REFERENCES imap_servers(id) ON DELETE RESTRICT,\n CONSTRAINT fk_sf_chain_cert FOREIGN KEY(certificate_id) REFERENCES tls_certificates(id) ON DELETE RESTRICT\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+    "CREATE TABLE IF NOT EXISTS imap_tls_approved_pins (\n id INT NOT NULL AUTO_INCREMENT PRIMARY KEY, imap_server_id INT NOT NULL,\n pin_type ENUM('certificate','spki') NOT NULL,\n fingerprint_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n approved_at DATETIME NOT NULL, approved_by VARCHAR(128) NOT NULL,\n effective_until DATETIME NULL, revoked_at DATETIME NULL,\n UNIQUE KEY uq_sf_pin(imap_server_id,pin_type,fingerprint_sha256),\n CONSTRAINT fk_sf_pin_server FOREIGN KEY(imap_server_id) REFERENCES imap_servers(id) ON DELETE RESTRICT\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+    "CREATE TABLE IF NOT EXISTS imap_delivery_state (\n id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,\n delivery_token CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,\n imap_mailbox_id INT NOT NULL, operation_uuid CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n state ENUM('pending','appending','accepted','uncertain') NOT NULL DEFAULT 'pending',\n outer_message_id VARCHAR(255) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n uidvalidity BIGINT UNSIGNED NULL, message_uid BIGINT UNSIGNED NULL,\n created_at DATETIME(6) DEFAULT CURRENT_TIMESTAMP(6), updated_at DATETIME(6) DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),\n KEY ix_sf_state(state,updated_at), CONSTRAINT fk_sf_state_mail FOREIGN KEY(imap_mailbox_id) REFERENCES imap_mailboxes(id) ON DELETE RESTRICT\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+    "CREATE TABLE IF NOT EXISTS forwarder_log (\n id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,\n logged_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),\n subsystem ENUM('runtime','routing','credential','pgp','tls','imap','email_delivery') NOT NULL,\n log_level ENUM('critical','error','warning','status','debug') NOT NULL,\n operation_uuid CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n imap_mailbox_id INT NULL, imap_server_id INT NULL,\n event_code VARCHAR(80) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n detail JSON NULL,\n legacy_id BIGINT UNSIGNED NULL,\n UNIQUE KEY uq_log_origin(subsystem,legacy_id),\n KEY ix_log_time(logged_at),\n KEY ix_log_mailbox(imap_mailbox_id,logged_at,id),\n KEY ix_log_operation(operation_uuid,logged_at),\n KEY ix_log_level(log_level,logged_at),\n CONSTRAINT fk_log_mail FOREIGN KEY(imap_mailbox_id) REFERENCES imap_mailboxes(id) ON DELETE RESTRICT,\n CONSTRAINT fk_log_server FOREIGN KEY(imap_server_id) REFERENCES imap_servers(id) ON DELETE RESTRICT\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+    "ALTER TABLE imap_mailboxes\n ADD COLUMN pgp_expose_original_subject TINYINT(1) NOT NULL DEFAULT 0 CHECK (pgp_expose_original_subject IN (0,1)),\n ADD COLUMN pgp_encapsulate_original_eml TINYINT(1) NOT NULL DEFAULT 1 CHECK (pgp_encapsulate_original_eml IN (0,1)),\n ADD COLUMN pgp_preserve_original_from TINYINT(1) NOT NULL DEFAULT 0 CHECK (pgp_preserve_original_from IN (0,1)),\n ADD COLUMN pgp_preserve_original_to TINYINT(1) NOT NULL DEFAULT 0 CHECK (pgp_preserve_original_to IN (0,1)),\n ADD COLUMN pgp_preserve_original_cc TINYINT(1) NOT NULL DEFAULT 0 CHECK (pgp_preserve_original_cc IN (0,1)),\n ADD COLUMN pgp_preserve_original_reply_to TINYINT(1) NOT NULL DEFAULT 0 CHECK (pgp_preserve_original_reply_to IN (0,1)),\n ADD COLUMN pgp_preserve_original_date TINYINT(1) NOT NULL DEFAULT 0 CHECK (pgp_preserve_original_date IN (0,1))",
+    "ALTER TABLE forwarders ADD COLUMN IF NOT EXISTS allow_unencrypted_fallback\n    TINYINT(1) NOT NULL DEFAULT 0 COMMENT 'Explicitly authorize operational PGP failure fallback for this forwarding rule'",
+    "ALTER TABLE imap_delivery_state ADD COLUMN IF NOT EXISTS accepted_priority\n    INT NULL DEFAULT NULL COMMENT 'ruleset.filter_order of group that durably used this accepted delivery'",
+    "CREATE TABLE IF NOT EXISTS admin_imap_conversion_state (\n conversion_token CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,\n imap_mailbox_id INT NOT NULL,\n source_folder VARBINARY(255) NOT NULL,\n source_uidvalidity BIGINT UNSIGNED NOT NULL,\n source_uid BIGINT UNSIGNED NOT NULL,\n destination_folder VARBINARY(255) NOT NULL,\n conversion_mode ENUM('encrypt','decrypt') NOT NULL,\n state ENUM('pending','appending','uncertain','accepted_unverified','verified') NOT NULL DEFAULT 'pending',\n destination_uidvalidity BIGINT UNSIGNED NULL,\n destination_uid BIGINT UNSIGNED NULL,\n destination_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,\n operation_uuid CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),\n updated_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),\n INDEX ix_admin_conversion_mailbox (imap_mailbox_id,state),\n CONSTRAINT fk_admin_conversion_mailbox FOREIGN KEY (imap_mailbox_id) REFERENCES imap_mailboxes(id)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+    "CREATE TABLE IF NOT EXISTS admin_pgp_repositories (\n id SMALLINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,\n repository_code VARCHAR(40) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,\n display_name VARCHAR(100) NOT NULL,\n base_url VARCHAR(255) CHARACTER SET ascii NOT NULL,\n retrieval_method ENUM('vks_https','hkp_https') NOT NULL,\n lookup_methods VARCHAR(100) NOT NULL,\n trust_evidence VARCHAR(255) NOT NULL,\n enabled TINYINT(1) NOT NULL DEFAULT 1,\n created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+    "CREATE TABLE IF NOT EXISTS admin_pgp_certificates (\n id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,\n fingerprint VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n material_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n public_armor MEDIUMTEXT NOT NULL,\n key_metadata JSON NOT NULL,\n first_seen DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),\n last_seen DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),\n UNIQUE KEY uq_cert_version(fingerprint,material_sha256)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+    "CREATE TABLE IF NOT EXISTS admin_pgp_key_ids (\n certificate_id BIGINT UNSIGNED NOT NULL,\n key_id CHAR(16) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n fingerprint VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n PRIMARY KEY(certificate_id,key_id,fingerprint), KEY ix_key_id(key_id),\n FOREIGN KEY(certificate_id) REFERENCES admin_pgp_certificates(id) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+    "CREATE TABLE IF NOT EXISTS admin_pgp_observations (\n id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,\n certificate_id BIGINT UNSIGNED NOT NULL,\n observation_hash CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,\n source_type ENUM('imap','browser_decrypted','repository') NOT NULL,\n imap_mailbox_id INT NULL,\n imap_server_host VARCHAR(255) NULL, imap_username VARCHAR(320) NULL,\n source_folder VARBINARY(255) NULL, source_uidvalidity BIGINT UNSIGNED NULL, source_uid BIGINT UNSIGNED NULL,\n source_message_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,\n message_id VARCHAR(998) NULL, message_from TEXT NULL, message_to TEXT NULL, message_cc TEXT NULL,\n header_date VARCHAR(255) NULL, header_date_utc DATETIME NULL,\n repository_id SMALLINT UNSIGNED NULL, lookup_kind VARCHAR(16) NULL, lookup_value VARCHAR(320) NULL,\n repository_evidence VARCHAR(255) NULL,\n observed_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),\n last_seen DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),\n KEY ix_observation_mailbox(imap_mailbox_id,source_uidvalidity,source_uid),\n FOREIGN KEY(certificate_id) REFERENCES admin_pgp_certificates(id),\n FOREIGN KEY(imap_mailbox_id) REFERENCES imap_mailboxes(id),\n FOREIGN KEY(repository_id) REFERENCES admin_pgp_repositories(id)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+    "CREATE TABLE IF NOT EXISTS admin_pgp_trust_decisions (\n fingerprint VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n sender_claim VARCHAR(320) COLLATE utf8mb4_bin NOT NULL,\n decision ENUM('trusted','use_untrusted','rejected') NOT NULL,\n decided_by VARCHAR(255) NOT NULL,\n decided_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),\n PRIMARY KEY(fingerprint,sender_claim)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+    "CREATE TABLE IF NOT EXISTS admin_pgp_conversion_checks (\n id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,\n conversion_token CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n imap_mailbox_id INT NOT NULL, source_folder VARBINARY(255) NOT NULL,\n source_uidvalidity BIGINT UNSIGNED NOT NULL, source_uid BIGINT UNSIGNED NOT NULL,\n source_message_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,\n sender_claim VARCHAR(320) NULL, header_date_utc DATETIME NULL,\n outcome ENUM('verified','unsigned','missing_signer','invalid','blocked','verify_only') NOT NULL,\n signature_metadata JSON NOT NULL,\n browser_assertion TINYINT(1) NOT NULL DEFAULT 1,\n operation_uuid CHAR(36) CHARACTER SET ascii NOT NULL,\n checked_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),\n KEY ix_check_token(conversion_token,checked_at), KEY ix_check_sender(imap_mailbox_id,sender_claim,header_date_utc),\n FOREIGN KEY(imap_mailbox_id) REFERENCES imap_mailboxes(id)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci",
+    "ALTER TABLE admin_pgp_conversion_checks ADD COLUMN IF NOT EXISTS destination_folder VARBINARY(255) NULL AFTER source_uid",
+    "ALTER TABLE imap_delivery_state\n ADD COLUMN IF NOT EXISTS reprocess_lineage CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,\n ADD COLUMN IF NOT EXISTS reprocess_recipient VARCHAR(254) CHARACTER SET ascii COLLATE ascii_bin NULL,\n ADD COLUMN IF NOT EXISTS reprocess_physical CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,\n ADD COLUMN IF NOT EXISTS reprocess_original_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,\n ADD COLUMN IF NOT EXISTS reprocess_stored_sha256 CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NULL,\n ADD INDEX IF NOT EXISTS ix_reprocess_source (reprocess_physical,uidvalidity,message_uid),\n ADD INDEX IF NOT EXISTS ix_reprocess_lineage (reprocess_lineage,state,reprocess_physical)",
+    "ALTER TABLE imap_delivery_state\n ADD COLUMN IF NOT EXISTS reprocess_removal_state ENUM('retained','removing','removed') NOT NULL DEFAULT 'retained',\n ADD COLUMN IF NOT EXISTS reprocess_removal_operation CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NULL,\n ADD COLUMN IF NOT EXISTS reprocess_removal_at DATETIME(6) NULL",
+    "CREATE TABLE IF NOT EXISTS forwarder_log_retention (\n id TINYINT UNSIGNED PRIMARY KEY CHECK (id=1),\n last_completed_at DATETIME(6) NULL\n) ENGINE=InnoDB",
+    "ALTER TABLE forwarder_log\n ADD COLUMN IF NOT EXISTS bulk_session CHAR(36) CHARACTER SET ascii COLLATE ascii_bin\n GENERATED ALWAYS AS (COALESCE(JSON_VALUE(detail,'$.reprocess_job'), JSON_VALUE(detail,'$.bulk_session'))) PERSISTENT,\n ADD INDEX IF NOT EXISTS ix_bulk_event (bulk_session,logged_at,id)",
+    "ALTER TABLE forwarders ADD COLUMN IF NOT EXISTS quick_changed_at DATETIME(6) NULL COMMENT 'UTC time of the last actual administrative activation state change'",
+    "CREATE TABLE IF NOT EXISTS quick_extension_formats (\n  digits_per_group TINYINT UNSIGNED PRIMARY KEY,\n  suffix_pattern VARCHAR(100) CHARACTER SET ascii NOT NULL,\n  CHECK (digits_per_group BETWEEN 1 AND 9)\n) ENGINE=InnoDB",
+    "INSERT INTO quick_extension_formats (digits_per_group,suffix_pattern)\nVALUES (3,'^-[0-9]{3}-[0-9]{3}$'),(4,'^-[0-9]{4}-[0-9]{4}$')\nON DUPLICATE KEY UPDATE digits_per_group=VALUES(digits_per_group)",
+    "ALTER TABLE forwarder_log\n ADD COLUMN IF NOT EXISTS quick_recipient VARCHAR(254)\n   GENERATED ALWAYS AS (LEFT(CASE\n     WHEN event_code='DELIVERY_RESULT' THEN JSON_VALUE(detail,'$.ingress_recipient')\n     WHEN event_code='ENVELOPE_RECEIVED' THEN JSON_VALUE(detail,'$.source')\n     ELSE NULL END,254)) PERSISTENT,\n ADD INDEX IF NOT EXISTS ix_quick_recipient (quick_recipient,logged_at),\n ADD INDEX IF NOT EXISTS ix_quick_event_time (event_code,logged_at)",
+    "SET NAMES utf8mb4",
+    "CREATE VIEW `vw_domain_fqdns` AS\nWITH RECURSIVE domain_walk AS (\n    SELECT d.id AS leaf_id,\n           d.id AS current_id,\n           d.domain_id_parent AS next_parent_id,\n           CAST(d.domain_name_or_tld AS CHAR(1024) CHARACTER SET utf8mb4) AS fqdn,\n           0 AS depth\n    FROM domains d\n    UNION ALL\n    SELECT w.leaf_id,\n           p.id,\n           p.domain_id_parent,\n           CAST(CONCAT(w.fqdn, '.', p.domain_name_or_tld) AS CHAR(1024) CHARACTER SET utf8mb4),\n           w.depth + 1\n    FROM domain_walk w\n    JOIN domains p ON p.id = w.next_parent_id\n    WHERE w.depth < 31\n)\nSELECT w.leaf_id AS domain_id, w.fqdn AS domain_name,\n       w.depth AS ancestor_depth,\n       CASE WHEN w.next_parent_id IS NULL THEN 1 ELSE 0 END AS is_complete\nFROM domain_walk w\nWHERE w.next_parent_id IS NULL OR w.depth = 31",
+    "CREATE VIEW `vw_email_addresses_full` AS\nSELECT ea.id AS email_address_id,\n       ea.user_portion AS local_part,\n       ea.domain_id_at AS domain_id,\n       dn.domain_name,\n       CONCAT(ea.user_portion, '@', dn.domain_name) AS email_address,\n       ea.created_at, ea.expires_at,\n       dn.is_complete AS domain_is_complete\nFROM email_addresses ea\nJOIN vw_domain_fqdns dn ON dn.domain_id = ea.domain_id_at",
+    "CREATE VIEW `vw_forwarders_detail` AS\nSELECT f.id AS forwarder_id,\n       f.id_email_address_from AS source_email_id,\n       src.email_address AS source_email,\n       src.local_part AS source_local_part,\n       src.domain_id AS source_domain_id,\n       src.domain_name AS source_domain,\n       f.id_email_address_to AS destination_email_id,\n       dst.email_address AS destination_email,\n       dst.local_part AS destination_local_part,\n       dst.domain_id AS destination_domain_id,\n       dst.domain_name AS destination_domain,\n       f.id_ruleset AS ruleset_id,\n       rs.filter_id AS ruleset_filter_id,\n       f.created_at, f.expires_at, f.forwarder_id_replaced_by,\n       f.description,\n       CASE\n         WHEN f.forwarder_id_replaced_by IS NOT NULL THEN 'replaced'\n         WHEN f.expires_at IS NOT NULL AND f.expires_at <= CURRENT_TIMESTAMP THEN 'expired'\n         ELSE 'active'\n       END AS forwarder_status\nFROM forwarders f\nJOIN vw_email_addresses_full src ON src.email_address_id = f.id_email_address_from\nJOIN vw_email_addresses_full dst ON dst.email_address_id = f.id_email_address_to\nLEFT JOIN ruleset rs ON rs.id = f.id_ruleset",
+    "CREATE VIEW `vw_cpanel_forwarders` AS\nSELECT source_email AS `Email Address`,\n       destination_email AS `Forward To`,\n       'Trace | Delete' AS `Actions`\nFROM vw_forwarders_detail\nWHERE forwarder_status = 'active'",
+    "CREATE VIEW `vw_forwarders_status` AS\nSELECT forwarder_status, COUNT(*) AS forwarder_count,\n       COUNT(DISTINCT source_email_id) AS distinct_sources,\n       COUNT(DISTINCT destination_email_id) AS distinct_destinations\nFROM vw_forwarders_detail\nGROUP BY forwarder_status",
+    "CREATE VIEW `vw_forwarders_by_source_domain` AS\nSELECT source_domain_id, source_domain,\n       COUNT(*) AS forwarder_count,\n       COUNT(DISTINCT source_email_id) AS unique_source_addresses,\n       COUNT(DISTINCT destination_email_id) AS unique_destination_addresses,\n       SUM(forwarder_status = 'active') AS active_count,\n       SUM(forwarder_status = 'expired') AS expired_count,\n       SUM(forwarder_status = 'replaced') AS replaced_count\nFROM vw_forwarders_detail\nGROUP BY source_domain_id, source_domain",
+    "CREATE VIEW `vw_forwarders_by_destination` AS\nSELECT destination_email_id, destination_email, destination_domain,\n       COUNT(*) AS forwarder_count,\n       COUNT(DISTINCT source_domain_id) AS source_domain_count,\n       SUM(forwarder_status = 'active') AS active_count\nFROM vw_forwarders_detail\nGROUP BY destination_email_id, destination_email, destination_domain",
+    "CREATE VIEW `vw_forwarders_rules` AS\nSELECT d.forwarder_id, d.source_email, d.destination_email,\n       d.ruleset_id, rs.filter_order, rs.description AS ruleset_description,\n       fl.id AS filter_id, fl.email_address_regex_match,\n       fl.description AS filter_description, fl.sort_order AS filter_sort_order,\n       r.id AS rule_id, r.comparison_type,\n       d.forwarder_status\nFROM vw_forwarders_detail d\nLEFT JOIN ruleset rs ON rs.id = d.ruleset_id\nLEFT JOIN filters fl ON fl.id = rs.filter_id\nLEFT JOIN rules r ON r.filter_id = fl.id",
+    "CREATE VIEW `vw_forwarder_delivery_routes` AS\nSELECT\n  f.id AS forwarder_id,\n  f.id_email_address_from AS source_email_id,\n  src.email_address AS source_email,\n  src.domain_name AS source_domain,\n  f.id_email_address_to AS destination_email_id,\n  dst.email_address AS destination_email,\n  dst.domain_name AS destination_domain,\n  f.id_ruleset AS ruleset_id,\n  rs.filter_id AS ruleset_filter_id,\n  rs.filter_order AS ruleset_filter_order,\n  rs.description AS ruleset_description,\n  fl.id AS filter_id,\n  fl.email_address_regex_match AS address_regex,\n  fl.sort_order AS filter_sort_order,\n  fl.description AS filter_description,\n  r.id AS rule_id,\n  r.comparison_type AS comparison_type,\n  f.description AS description,\n  f.created_at AS created_at,\n  f.expires_at AS expires_at,\n  f.forwarder_id_replaced_by AS forwarder_id_replaced_by,\n  CASE WHEN f.forwarder_id_replaced_by IS NULL\n       AND (f.expires_at IS NULL OR f.expires_at > CURRENT_TIMESTAMP)\n       AND (src.expires_at IS NULL OR src.expires_at > CURRENT_TIMESTAMP)\n       AND (dst.expires_at IS NULL OR dst.expires_at > CURRENT_TIMESTAMP)\n       AND src.domain_is_complete = 1 AND dst.domain_is_complete = 1\n       AND r.id IS NOT NULL\n       THEN 1 ELSE 0 END AS is_deliverable\nFROM forwarders f\nJOIN vw_email_addresses_full src ON src.email_address_id = f.id_email_address_from\nJOIN vw_email_addresses_full dst ON dst.email_address_id = f.id_email_address_to\nJOIN ruleset rs ON rs.id = f.id_ruleset\nJOIN filters fl ON fl.id = rs.filter_id\nLEFT JOIN rules r ON r.filter_id = fl.id",
+    "CREATE OR REPLACE SQL SECURITY INVOKER VIEW vw_imap_mailbox_pgp_encryption_keys AS\nSELECT m.id AS imap_mailbox_id, k.id AS pgp_public_key_id, mk.key_role, mk.is_preferred,\n k.fingerprint,k.key_version,k.public_key_armored,k.key_material_sha256,k.key_expires_at,k.verified_at\nFROM imap_mailboxes m JOIN imap_mailbox_pgp_keys mk ON mk.imap_mailbox_id=m.id\nJOIN pgp_public_keys k ON k.id=mk.pgp_public_key_id\nWHERE mk.is_enabled=1 AND mk.approved_at IS NOT NULL AND mk.revoked_at IS NULL\n AND mk.effective_from<=UTC_TIMESTAMP() AND (mk.effective_until IS NULL OR mk.effective_until>UTC_TIMESTAMP())\n AND k.is_revoked=0 AND k.revoked_at IS NULL AND k.is_disabled=0 AND k.verified_at IS NOT NULL\n AND k.verification_method<>'unverified' AND k.key_created_at<=UTC_TIMESTAMP()\n AND (k.key_expires_at IS NULL OR k.key_expires_at>UTC_TIMESTAMP())",
+    "CREATE OR REPLACE SQL SECURITY INVOKER VIEW vw_imap_secure_delivery_configuration AS\nSELECT m.id AS imap_mailbox_id,e.email_address,m.email_address_id,m.imap_server_id,\n m.username,m.authentication_type,m.destination_folder,m.is_enabled AS mailbox_enabled,s.is_enabled AS server_enabled,\n m.last_verified_at,m.password_encrypted_at,m.password_encryption_key_id,\n CASE WHEN m.imap_password IS NULL OR OCTET_LENGTH(m.imap_password)=0 THEN 'MISSING'\n WHEN m.password_encrypted_at IS NULL THEN 'PENDING_ENCRYPTION' ELSE 'MARKED_ENCRYPTED' END AS password_status,\n m.pgp_encryption_policy,m.pgp_encryption_format,m.pgp_protect_original_headers,m.pgp_outer_subject,m.pgp_sign_messages,\n s.hostname,s.port,s.encryption_type,s.timeout_seconds,s.tls_validation_policy,s.minimum_tls_version,s.custom_ca_bundle_path,s.certificate_warning_days,\n m.pgp_expose_original_subject,m.pgp_encapsulate_original_eml,m.pgp_preserve_original_from,m.pgp_preserve_original_to,m.pgp_preserve_original_cc,m.pgp_preserve_original_reply_to,m.pgp_preserve_original_date,\n m.expires_at,e.expires_at AS email_expires_at,e.domain_is_complete\nFROM imap_mailboxes m JOIN imap_servers s ON s.id=m.imap_server_id\nJOIN vw_email_addresses_full e ON e.email_address_id=m.email_address_id",
+    "CREATE OR REPLACE SQL SECURITY INVOKER VIEW vw_imap_mailbox_encryption_status AS\nSELECT c.imap_mailbox_id,c.email_address,c.password_status,c.mailbox_enabled,c.server_enabled,\n COUNT(CASE WHEN k.key_role='recipient' THEN 1 END) AS approved_recipient_key_count,\n CASE WHEN COUNT(CASE WHEN k.key_role='recipient' THEN 1 END)=0 THEN 'NO_APPROVED_RECIPIENT' ELSE 'KEY_CANDIDATES_AVAILABLE' END AS pgp_status\nFROM vw_imap_secure_delivery_configuration c LEFT JOIN vw_imap_mailbox_pgp_encryption_keys k ON k.imap_mailbox_id=c.imap_mailbox_id\nGROUP BY c.imap_mailbox_id,c.email_address,c.password_status,c.mailbox_enabled,c.server_enabled",
+    "CREATE OR REPLACE SQL SECURITY INVOKER VIEW vw_imap_certificate_status AS\nSELECT s.hostname,s.port,sc.imap_server_id,sc.chain_fingerprint_sha256,sc.chain_position,sc.certificate_role,\n c.certificate_fingerprint_sha256,c.public_key_fingerprint_sha256,c.subject_dn,c.issuer_dn,c.valid_from,c.valid_until,sc.last_seen_at,\n TIMESTAMPDIFF(DAY,UTC_TIMESTAMP(),c.valid_until) AS days_until_expiration\nFROM imap_server_certificates sc JOIN tls_certificates c ON c.id=sc.certificate_id JOIN imap_servers s ON s.id=sc.imap_server_id",
+    "INSERT IGNORE INTO admin_pgp_repositories(repository_code,display_name,base_url,retrieval_method,lookup_methods,trust_evidence) VALUES\n('koo','keys.openpgp.org','https://keys.openpgp.org','vks_https','fingerprint,keyid,email','Published email UIDs are consent/verification evidence; not ownertrust.'),\n('ubuntu','Ubuntu OpenPGP keyserver','https://keyserver.ubuntu.com','hkp_https','fingerprint,keyid','Public key distribution; no authoritative sender identity or ownertrust.')",
+    "INSERT INTO forwarder_log_retention(id) VALUES (1)\n ON DUPLICATE KEY UPDATE id=1",
+    "SELECT TABLE_TYPE, COUNT(*) AS objects_created FROM information_schema.TABLES\n WHERE TABLE_SCHEMA=DATABASE() GROUP BY TABLE_TYPE",
+    "SELECT COUNT(*) AS triggers_created FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA=DATABASE()",
+    "SELECT pgp_preserve_original_date,pgp_expose_original_subject FROM vw_imap_secure_delivery_configuration LIMIT 0",
+    "SELECT bulk_session,detail FROM forwarder_log LIMIT 0",
+    "SELECT quick_changed_at FROM forwarders LIMIT 0",
+    "SELECT quick_recipient FROM forwarder_log LIMIT 0",
+    "SELECT * FROM quick_extension_formats",
+    "SELECT last_completed_at FROM forwarder_log_retention WHERE id=1"
+  ],
+  "objects": [
+    [
+      "TABLE",
+      "domains"
+    ],
+    [
+      "TABLE",
+      "email_addresses"
+    ],
+    [
+      "TABLE",
+      "filters"
+    ],
+    [
+      "TABLE",
+      "forwarders"
+    ],
+    [
+      "TABLE",
+      "forwarder_import_exceptions"
+    ],
+    [
+      "TABLE",
+      "rules"
+    ],
+    [
+      "TABLE",
+      "ruleset"
+    ],
+    [
+      "TABLE",
+      "imap_servers"
+    ],
+    [
+      "TABLE",
+      "imap_mailboxes"
+    ],
+    [
+      "TRIGGER",
+      "trg_imap_password_insert"
+    ],
+    [
+      "TRIGGER",
+      "trg_imap_password_update"
+    ],
+    [
+      "TABLE",
+      "security_credentials"
+    ],
+    [
+      "TABLE",
+      "pgp_public_keys"
+    ],
+    [
+      "TABLE",
+      "pgp_subkeys"
+    ],
+    [
+      "TABLE",
+      "imap_mailbox_pgp_keys"
+    ],
+    [
+      "TABLE",
+      "tls_certificates"
+    ],
+    [
+      "TABLE",
+      "imap_server_certificates"
+    ],
+    [
+      "TABLE",
+      "imap_tls_approved_pins"
+    ],
+    [
+      "TABLE",
+      "imap_delivery_state"
+    ],
+    [
+      "TABLE",
+      "forwarder_log"
+    ],
+    [
+      "TABLE",
+      "admin_imap_conversion_state"
+    ],
+    [
+      "TABLE",
+      "admin_pgp_repositories"
+    ],
+    [
+      "TABLE",
+      "admin_pgp_certificates"
+    ],
+    [
+      "TABLE",
+      "admin_pgp_key_ids"
+    ],
+    [
+      "TABLE",
+      "admin_pgp_observations"
+    ],
+    [
+      "TABLE",
+      "admin_pgp_trust_decisions"
+    ],
+    [
+      "TABLE",
+      "admin_pgp_conversion_checks"
+    ],
+    [
+      "TABLE",
+      "forwarder_log_retention"
+    ],
+    [
+      "TABLE",
+      "quick_extension_formats"
+    ],
+    [
+      "VIEW",
+      "vw_domain_fqdns"
+    ],
+    [
+      "VIEW",
+      "vw_email_addresses_full"
+    ],
+    [
+      "VIEW",
+      "vw_forwarders_detail"
+    ],
+    [
+      "VIEW",
+      "vw_cpanel_forwarders"
+    ],
+    [
+      "VIEW",
+      "vw_forwarders_status"
+    ],
+    [
+      "VIEW",
+      "vw_forwarders_by_source_domain"
+    ],
+    [
+      "VIEW",
+      "vw_forwarders_by_destination"
+    ],
+    [
+      "VIEW",
+      "vw_forwarders_rules"
+    ],
+    [
+      "VIEW",
+      "vw_forwarder_delivery_routes"
+    ],
+    [
+      "VIEW",
+      "vw_imap_mailbox_pgp_encryption_keys"
+    ],
+    [
+      "VIEW",
+      "vw_imap_secure_delivery_configuration"
+    ],
+    [
+      "VIEW",
+      "vw_imap_mailbox_encryption_status"
+    ],
+    [
+      "VIEW",
+      "vw_imap_certificate_status"
+    ]
+  ]
+}
