@@ -18,7 +18,7 @@ function fields(string $csrf,string $digest,string $id):void{ ?>
 <h1 data-help="dependencies">Documentation and browser libraries</h1>
 <section class="panel">
 <h2>Shared documentation</h2>
-<p>Upload the files named in guide-lock.json from manuals/ once into a Directory Privacy protected folder inside the admin directory. Use a path from the same site's root. Setup verifies each guide before saving this path for admin, diagnostics and installer help.</p>
+<p>The full package includes the guides in saferoute-admin/guides/. Verify the supplied files in the Directory Privacy protected admin folder. Use a path from the same site's root. Setup verifies each guide before saving this path for admin, diagnostics and installer help.</p>
 <form method="post" action="?step=dependencies">
 <input type="hidden" name="csrf" value="<?=e($csrf)?>">
 <input type="hidden" name="terms_sha256" value="<?=e($digest)?>">
@@ -48,5 +48,5 @@ function fields(string $csrf,string $digest,string $id):void{ ?>
 <tr><td><?=e($path)?><?php if(isset($pkg['files'][substr($path,7)])): ?><br><small>From <?=e($pkg['files'][substr($path,7)]['source'])?></small><?php endif; ?></td><td><?=e($before[$id][$path][0]??$now)?></td><td><?=$want?></td><td><?=$now?></td><td class="<?=$valid?'pass':'warn'?>"><?=$valid?'Passed':($now!==$want?'Fix mode or upload':'Replace file')?></td></tr>
 <?php endforeach; ?></tbody></table></div></details></section>
 <?php endforeach; ?>
-<p>After all checks pass, open the protected conversion utility and run its local sample test. Remaining setup pages are still locked.</p>
-<div class="footer"><a class="button" href="?step=preflight">← Previous</a><button disabled class="button">Installation paths · locked</button></div>
+<p>Verify the guides and all four packages to continue. If files already match, Install & verify all also corrects directory modes.</p>
+<div class="footer"><a class="button" href="?step=preflight">← Previous</a><?php if($depsReady): ?><a class="button primary" href="?step=paths">Next · Installation paths →</a><?php else: ?><button disabled class="button">Verify guides and all 4 libraries first</button><?php endif; ?></div>

@@ -4,6 +4,7 @@ use SafeRoute\Installer\Legal as Legal;
 use SafeRoute\Installer\ConsentStore as Store;
 use SafeRoute\Installer\Preflight as Preflight;
 use SafeRoute\Installer\Dependencies as Dep;
+use SafeRoute\Installer\Wizard as Wiz;
 umask(0077);
 ini_set('display_errors','0');
 ini_set('log_errors','0');
@@ -40,6 +41,7 @@ try{
     require_once $real.'/preflight.php';
     require_once $real.'/dependencies.php';
     require_once $real.'/guides.php';
+    require_once $real.'/wizard.php';
     $state=Store\stateDirectory(Store\privateRoot($root,$doc));
     $sessionDir=$state.'/sessions';
     if(!is_dir($sessionDir)&&!@mkdir($sessionDir,0700)&&!is_dir($sessionDir))throw new RuntimeException('SESSION_DIRECTORY');
@@ -63,10 +65,28 @@ try{
             $agreed=$receipt['payload']['decision']==='agreed'&&hash_equals($digest,$receipt['payload']['terms_sha256']);
         }catch(Throwable){unset($_SESSION['receipt']);$notice='The previous receipt could not be verified. Review the license again.';}
     }
+    $guideURL=null;
+    try {
+        $adminDir=Dep\adminRoot();
+        $saved=@file_get_contents((require dirname(__DIR__).'/saferoute-paths.php')['runtime'].'/guide-path.txt');
+        if($saved!==false)$guideURL=Dep\guideDirectory($adminDir,$doc,trim($saved));
+    } catch(Throwable $e) { $guideURL=null; }
+    $depsReady=$agreed&&Wiz\dependenciesReady($guideURL);
+    $w=Wiz\getState($state);
     if(($_SERVER['REQUEST_METHOD']??'GET')==='POST'){
         if(empty($_POST)&&($_SERVER['CONTENT_LENGTH']??0)>0)deny(413,'Check PHP post_max_size. Use File Manager to place the archive in private/install/state/packages/ and retry.');
         if(!is_string($_POST['csrf']??null)||!hash_equals($_SESSION['csrf'],$_POST['csrf']))deny(403,'The installer session expired. Reload the page.');
         if(!is_string($_POST['terms_sha256']??null)||!hash_equals($digest,$_POST['terms_sha256']))deny(409,'License terms have changed. Reload and review the current agreement.');
+        if(isset($_POST['wizard_step'])){
+            $target=$_POST['wizard_step'];
+            if(!is_string($target)||!isset(Wiz\STEPS[$target]))deny(400,'Unknown installation step.');
+            if(!$agreed||in_array('Blocked',array_column(Preflight\checks($state),'status'),true))deny(403,'Complete preflight first.');
+            try { $_SESSION['wizard_message']=Wiz\run($target,$_POST,$state,$doc,__DIR__,$_SESSION['receipt'],$depsReady); }
+            catch(PDOException $err){$_SESSION['wizard_message']='Database operation failed (SQLSTATE '.preg_replace('/[^A-Z0-9]/','',(string)$err->getCode()).'). Check the database, privileges and schema progress. No automatic retry of uncertain DDL.';}
+            catch(RuntimeException $err){$_SESSION['wizard_message']=$err instanceof Fault?'Runtime check failed: '.$err->event:$err->getMessage();}
+            catch(Throwable){$_SESSION['wizard_message']='Operation failed. Review hosting settings and private state; no automatic retry.';}
+            redirect($target);
+        }
         if(isset($_POST['guide_path'])){
             if(!$agreed||in_array('Blocked',array_column(Preflight\checks($state),'status'),true))deny(403,'Complete hosting preflight first.');
             try {
@@ -113,8 +133,8 @@ try{
     }
     if(($_SERVER['REQUEST_METHOD']??'GET')!=='GET')deny(405,'Unsupported installer request.');
     $step=$_GET['step']??'hello';
-    if(!in_array($step,['hello','license','preflight','dependencies'],true))$step='hello';
-    if(in_array($step,['preflight','dependencies'],true)&&!$agreed)redirect('license');
+    if(!is_string($step)||(!in_array($step,['hello','license','preflight','dependencies'],true)&&!isset(Wiz\STEPS[$step])))$step='hello';
+    if((in_array($step,['preflight','dependencies'],true)||isset(Wiz\STEPS[$step]))&&!$agreed)redirect('license');
     if(($_GET['download']??'')==='public-key'){
         if($receipt===null)deny(404,'Record a consent decision first.');
         header('Content-Type: text/plain; charset=UTF-8');
@@ -123,7 +143,9 @@ try{
     }
     $checks=$agreed?Preflight\checks($state):[];
     $ready=$agreed&&!in_array('Blocked',array_column($checks,'status'),true);
-    if($step==='dependencies'&&!$ready)redirect('preflight');
+    if(($step==='dependencies'||isset(Wiz\STEPS[$step]))&&!$ready)redirect('preflight');
+    if(isset(Wiz\STEPS[$step])&&!Wiz\permitted($step,$w,$depsReady))redirect('dependencies');
+    $wizardMessage=$_SESSION['wizard_message']??null;unset($_SESSION['wizard_message']);
     $messages=$_SESSION['depMessages']??[];unset($_SESSION['depMessages']);
     $before=$_SESSION['before']??[];
     $consent=$receipt['payload']??null;
@@ -152,12 +174,12 @@ try{
 <a class="<?= $step==='license'?'current':'' ?>" href="?step=license">2. License &amp; privacy</a>
 <?php if($agreed): ?><a class="<?= $step==='preflight'?'current':'' ?>" href="?step=preflight">3. Hosting preflight</a><?php else: ?><span class="locked">3. Hosting preflight · locked</span><?php endif; ?>
 <?php if($ready): ?><a class="<?= $step==='dependencies'?'current':'' ?>" href="?step=dependencies">4. Browser libraries</a><?php else: ?><span class="locked">4. Browser libraries · locked</span><?php endif; ?>
-<?php foreach(['Installation paths' ,'Plan & backup','Database provisioning','Database construction','Generate configuration','Files & permissions','IMAP & encryption','Routing & failover','Integration tests','cPanel configuration','Review & activate','Finish & harden'] as $i=>$label): ?>
-<span class="locked"><?= $i+5 ?>. <?= e($label) ?></span>
+<?php $i=5;foreach(Wiz\STEPS as $key=>$label): ?>
+<?php if($ready&&Wiz\permitted($key,$w,$depsReady)): ?><a class="<?= $step===$key?'current':'' ?>" href="?step=<?=e($key)?>"><?= $i ?>. <?=e($label)?> <?=isset($w['done'][$key])?'✓':''?></a><?php else: ?><span class="locked"><?= $i ?>. <?=e($label)?></span><?php endif; $i++; ?>
 <?php endforeach; ?></nav>
 <div class="aside-footer">Protected HTTPS session<br>Server-side consent enforcement</div></aside>
 <main>
-<header><span>Setup / <?= e(['hello'=>'Hello','license'=>'License & privacy','preflight'=>'Hosting preflight','dependencies'=>'Browser libraries'][$step]) ?></span><span class="status">Authenticated</span></header>
+<header><span>Setup / <?= e((['hello'=>'Hello','license'=>'License & privacy','preflight'=>'Hosting preflight','dependencies'=>'Browser libraries']+Wiz\STEPS)[$step]) ?></span><span class="status">Authenticated</span></header>
 <div class="body">
 <?php if($step==='hello'): ?>
 <section class="hero"><img src="saferoute-mail-light.svg" alt="SafeRoute Mail — Your email. Sorted and secure.">
@@ -168,7 +190,7 @@ try{
 <article><strong>Keys &amp; recovery</strong><p>Manage public keys and review historical mail conversion.</p></article>
 <article><strong>Visibility &amp; control</strong><p>Troubleshooting logs, routing previews and delivery diagnostics.</p></article>
 </div>
-<p class="note">This implementation milestone performs authenticated legal consent and actual PHP preflight checks. Browser library setup follows preflight. Other steps remain locked.</p></section>
+<p class="note">Complete the ordered installation checks. Existing databases and configurations are preserved; production delivery is enabled only after review.</p></section>
 <div class="footer"><span></span><a class="button primary" href="?step=license">Next: License &amp; privacy →</a></div>
 <?php elseif($step==='license'): ?>
 <h1>Software license &amp; privacy</h1><p class="lede">Free noncommercial use and customization under the SafeRoute Mail source-available license.</p>
@@ -189,13 +211,15 @@ try{
 </section>
 <?php elseif($step==='dependencies'): ?>
 <?php require __DIR__.'/libraries.php'; ?>
+<?php elseif(isset(Wiz\STEPS[$step])): ?>
+<?php require __DIR__.'/wizard-view.php'; ?>
 <?php else: ?>
 <h1>Hosting preflight</h1><p class="lede">Actual PHP checks on this host. The verified agreement is required to reach this page.</p>
 <div class="notice success">Signed agreement verified · <?= e($consent['utc']) ?> UTC. <a href="?download=public-key">Export installation public key</a></div>
 <section class="panel"><h2>Environment checks</h2><table><thead><tr><th>Requirement</th><th>Observed</th><th>Result</th></tr></thead><tbody>
 <?php foreach($checks as $row): ?><tr><td><?= e($row['label']) ?></td><td><?= e($row['observed']) ?></td><td class="<?= $row['status']==='Passed'?'pass':'warn' ?>"><?= e($row['status']) ?></td></tr><?php endforeach; ?>
 </tbody></table></section>
-<p class="note">Path review, database provisioning, migrations, configuration writing, chmod and production activation remain locked until implemented and tested. No application configuration has been changed.</p>
+<p class="note">The following steps verify paths, database structure, configuration and permissions. Hosting-controlled operations require your confirmation.</p>
 <div class="footer"><a class="button" href="?step=license">← Previous</a><?php if($ready): ?><a class="button primary" href="?step=dependencies">Next · Browser libraries →</a><?php else: ?><button disabled class="button">Resolve blocked checks</button><?php endif; ?></div>
 <?php endif; ?>
 </div><p class="copyright bottom">Copyright © <?= Legal\START_YEAR ?>–<?= e((string)$terms['copyright_end_year']) ?> BITS</p>
